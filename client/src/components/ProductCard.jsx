@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 
 const ProductCard = ({ product }) => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const { isWishlisted, toggleWishlist } = useWishlist();
 
   const { id, name, price, originalPrice, image, rating, reviewCount } = product;
+  const wishlisted = isWishlisted(id);
 
   const handleCardClick = () => {
     navigate(`/products/${id}`);
@@ -15,8 +17,9 @@ const ProductCard = ({ product }) => {
 
   const handleWishlistToggle = (e) => {
     e.stopPropagation();
-    setIsWishlisted(!isWishlisted);
+    toggleWishlist(id);
   };
+
 
   const handleAddToCart = (e) => {
     e.stopPropagation();
@@ -55,8 +58,8 @@ const ProductCard = ({ product }) => {
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
           viewBox="0 0 24 24" 
-          fill={isWishlisted ? "#FF4D4F" : "none"} 
-          stroke={isWishlisted ? "#FF4D4F" : "#999999"} 
+          fill={wishlisted ? "#FF4D4F" : "none"} 
+          stroke={wishlisted ? "#FF4D4F" : "#999999"} 
           strokeWidth={2}
           className="w-5 h-5 transition-colors duration-200"
         >

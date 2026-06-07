@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { dummyProducts } from '../data/products';
 import ProductCard from '../components/ProductCard';
+import LoadingButton from '../components/LoadingButton';
 import useProducts from '../hooks/useProducts';
 import ProductCardSkeleton from '../components/ProductCardSkeleton';
 import ErrorMessage from '../components/ErrorMessage';
@@ -53,33 +54,52 @@ const HomePage = () => {
   const [rfqQty, setRfqQty] = useState('');
   const [rfqUnit, setRfqUnit] = useState('Pcs');
   const [rfqSubmitted, setRfqSubmitted] = useState(false);
+  const [rfqLoading, setRfqLoading] = useState(false);
 
   const handleRfqSubmit = (e) => {
     e.preventDefault();
     if (!rfqItem.trim()) return;
-    setRfqSubmitted(true);
+    setRfqLoading(true);
     setTimeout(() => {
-      setRfqItem('');
-      setRfqDetails('');
-      setRfqQty('');
-      setRfqUnit('Pcs');
-      setRfqSubmitted(false);
-    }, 4000);
+      setRfqLoading(false);
+      setRfqSubmitted(true);
+      setTimeout(() => {
+        setRfqItem('');
+        setRfqDetails('');
+        setRfqQty('');
+        setRfqUnit('Pcs');
+        setRfqSubmitted(false);
+      }, 4000);
+    }, 800);
   };
 
   // --- NEWSLETTER STATE (Section 9) ---
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [newsletterLoading, setNewsletterLoading] = useState(false);
 
   const handleNewsletterSubmit = (e) => {
     e.preventDefault();
     if (!newsletterEmail.trim()) return;
-    setNewsletterSubscribed(true);
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(newsletterEmail.trim())) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    setNewsletterLoading(true);
     setTimeout(() => {
-      setNewsletterEmail('');
-      setNewsletterSubscribed(false);
-    }, 4000);
+      setNewsletterLoading(false);
+      setNewsletterSubscribed(true);
+      setTimeout(() => {
+        setNewsletterEmail('');
+        setNewsletterSubscribed(false);
+      }, 4000);
+    }, 800);
   };
+
 
   // --- CATEGORY SIDENAV CLICK (Section 1) ---
   const handleCategoryClick = (category) => {
@@ -475,12 +495,13 @@ const HomePage = () => {
                 </div>
 
                 {/* Submit button */}
-                <button
+                <LoadingButton
                   type="submit"
-                  className="w-full bg-[#1677FF] hover:bg-primaryHover text-white text-xs md:text-sm font-semibold py-2.5 rounded-[4px] transition-all shadow-md mt-2 flex items-center justify-center"
+                  loading={rfqLoading}
+                  className="w-full bg-[#1677FF] hover:bg-primaryHover text-white text-xs md:text-sm font-semibold py-2.5 rounded-[4px] transition-all shadow-md mt-2"
                 >
                   Send inquiry
-                </button>
+                </LoadingButton>
               </form>
             )}
           </div>
@@ -584,7 +605,7 @@ const HomePage = () => {
           
           {newsletterSubscribed ? (
             <div className="mt-6 bg-green-50 border border-green-200 text-success font-medium py-3.5 px-6 rounded-lg text-sm w-full max-w-[400px] animate-fadeIn">
-              ✨ Thank you! You've successfully subscribed to our newsletter.
+              Thanks for subscribing!
             </div>
           ) : (
             <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row items-stretch justify-center gap-2 mt-6 w-full max-w-[420px]">
@@ -596,12 +617,13 @@ const HomePage = () => {
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 className="flex-1 bg-white border border-borderCustom rounded-[4px] px-4 py-2.5 text-xs md:text-sm text-textPrimary placeholder-textMuted focus:border-primary focus:outline-none"
               />
-              <button
+              <LoadingButton
                 type="submit"
+                loading={newsletterLoading}
                 className="bg-[#1677FF] hover:bg-primaryHover text-white px-6 py-2.5 rounded-[4px] font-semibold text-xs md:text-sm transition-colors shadow-sm focus:outline-none whitespace-nowrap"
               >
                 Subscribe
-              </button>
+              </LoadingButton>
             </form>
           )}
         </div>

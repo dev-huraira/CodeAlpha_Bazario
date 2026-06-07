@@ -103,11 +103,15 @@ router.get('/', async (req, res, next) => {
       minPrice,
       maxPrice,
       freeShipping,
-      rating
+      rating,
+      includeInactive
     } = req.query;
 
     // Build the query object (always filtering for active products by default)
-    const filter = { isActive: true };
+    const filter = {};
+    if (includeInactive !== 'true') {
+      filter.isActive = true;
+    }
 
     // category exact match
     if (category) {
@@ -194,8 +198,9 @@ router.get('/', async (req, res, next) => {
 router.get('/:id', async (req, res, next) => {
   try {
     const product = await Product.findById(req.params.id);
+    const includeInactive = req.query.includeInactive === 'true';
 
-    if (!product || !product.isActive) {
+    if (!product || (!product.isActive && !includeInactive)) {
       res.status(404);
       throw new Error('Product not found or has been removed');
     }

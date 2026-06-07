@@ -178,7 +178,7 @@ const Navbar = () => {
                   {isProfileOpen && (
                     <div className="absolute right-0 mt-2 bg-white border border-borderCustom shadow-md rounded-md py-1.5 w-[140px] z-50 text-left font-normal animate-fadeIn">
                       {user.role === 'admin' && (
-                        <Link to="/products" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary transition-colors">
+                        <Link to="/admin" className="block px-4 py-1.5 text-body font-semibold text-primary hover:bg-gray-50 hover:text-primaryHover transition-colors">
                           Admin Panel
                         </Link>
                       )}
@@ -414,6 +414,15 @@ const Navbar = () => {
                 {user && (
                   <Link to="/products" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
                     <span>My Orders</span>
+                  </Link>
+                )}
+                {user && user.role === 'admin' && (
+                  <Link 
+                    to="/admin" 
+                    onClick={() => setIsMobileSidebarOpen(false)}
+                    className="flex items-center gap-3 px-4 py-2.5 text-body font-semibold text-primary hover:bg-gray-50"
+                  >
+                    <span>📊 Admin Panel</span>
                   </Link>
                 )}
                 <Link to="/cart" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary justify-between">

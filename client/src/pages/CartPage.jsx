@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import LoadingButton from '../components/LoadingButton';
 
 const CartPage = () => {
+
   const {
     cartItems,
     savedItems,
@@ -32,6 +34,8 @@ const CartPage = () => {
   const [couponInput, setCouponInput] = useState('');
   const [couponError, setCouponError] = useState('');
   const [couponSuccess, setCouponSuccess] = useState('');
+  const [couponLoading, setCouponLoading] = useState(false);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
 
   // Mobile context menu state (per-item dropdown menu)
   const [activeMenuId, setActiveMenuId] = useState(null);
@@ -42,7 +46,11 @@ const CartPage = () => {
       alert('Please login to checkout');
       navigate('/login');
     } else {
-      alert('Proceeding to Checkout! Total amount: $' + total.toFixed(2));
+      setCheckoutLoading(true);
+      setTimeout(() => {
+        setCheckoutLoading(false);
+        alert('Proceeding to Checkout! Total amount: $' + total.toFixed(2));
+      }, 1000);
     }
   };
 
@@ -57,13 +65,17 @@ const CartPage = () => {
       return;
     }
 
-    const result = applyCoupon(couponInput);
-    if (result.success) {
-      setCouponSuccess(`Success! ${result.percent}% discount applied.`);
-      setCouponInput('');
-    } else {
-      setCouponError(result.message);
-    }
+    setCouponLoading(true);
+    setTimeout(() => {
+      setCouponLoading(false);
+      const result = applyCoupon(couponInput);
+      if (result.success) {
+        setCouponSuccess(`Success! ${result.percent}% discount applied.`);
+        setCouponInput('');
+      } else {
+        setCouponError(result.message);
+      }
+    }, 600);
   };
 
   const handleRemoveCouponClick = () => {
@@ -174,7 +186,7 @@ const CartPage = () => {
         </h1>
 
         {/* 2-Column Grid */}
-        <div className="flex flex-col lg:flex-row gap-6 items-start">
+        <div className="flex flex-col md:flex-row gap-6 items-start">
           
           {/* Left Column (Main Cart Details) */}
           <div className="flex-1 bg-white border border-borderCustom rounded-lg shadow-sm">
@@ -291,12 +303,13 @@ const CartPage = () => {
                   onChange={(e) => setCouponInput(e.target.value)}
                   className="flex-1 px-3 py-1.5 text-body-sm border border-r-0 border-borderCustom rounded-l-md focus:outline-none placeholder-textMuted bg-white text-textPrimary"
                 />
-                <button
+                <LoadingButton
                   type="submit"
+                  loading={couponLoading}
                   className="px-4 py-1.5 text-body-sm font-bold text-primary border border-borderCustom rounded-r-md bg-white hover:bg-gray-50 transition-colors focus:outline-none"
                 >
                   Apply
-                </button>
+                </LoadingButton>
               </form>
 
               {/* Coupon Success/Error Message */}
@@ -341,13 +354,14 @@ const CartPage = () => {
             </div>
 
             {/* Checkout Button */}
-            <button
+            <LoadingButton
               onClick={handleCheckout}
-              className="w-full bg-[#52C41A] hover:bg-[#45a616] text-white font-bold rounded shadow transition-all flex items-center justify-center cursor-pointer focus:outline-none"
+              loading={checkoutLoading}
+              className="w-full bg-[#52C41A] hover:bg-[#45a616] text-white font-bold rounded shadow transition-all cursor-pointer focus:outline-none"
               style={{ height: '44px', fontSize: '16px' }}
             >
               Checkout
-            </button>
+            </LoadingButton>
 
             {/* Payment Icons */}
             <div className="flex flex-wrap gap-1.5 items-center justify-center mt-5 border-t border-borderCustom pt-4">
@@ -585,12 +599,13 @@ const CartPage = () => {
                 onChange={(e) => setCouponInput(e.target.value)}
                 className="flex-1 px-3 py-1 text-body-sm border border-r-0 border-borderCustom rounded-l focus:outline-none placeholder-textMuted bg-white text-textPrimary"
               />
-              <button
+              <LoadingButton
                 type="submit"
+                loading={couponLoading}
                 className="px-4 py-1 text-body-sm font-bold text-primary border border-borderCustom rounded-r bg-white active:bg-gray-100 transition-colors focus:outline-none"
               >
                 Apply
-              </button>
+              </LoadingButton>
             </form>
             {couponError && <p className="text-xs text-danger mt-1">⚠️ {couponError}</p>}
             {couponSuccess && <p className="text-xs text-success mt-1">✓ {couponSuccess}</p>}
@@ -641,13 +656,14 @@ const CartPage = () => {
 
         {/* Mobile Sticky/Fixed Bottom Checkout Button */}
         <div className="fixed bottom-0 left-0 right-0 z-30 bg-[#52C41A] border-t border-borderCustom shadow-lg">
-          <button
+          <LoadingButton
             onClick={handleCheckout}
-            className="w-full text-white font-bold flex items-center justify-center select-none cursor-pointer focus:outline-none text-[16px] hover:bg-[#45a616] active:bg-[#45a616] transition-colors"
+            loading={checkoutLoading}
+            className="w-full text-white font-bold select-none cursor-pointer focus:outline-none text-[16px] hover:bg-[#45a616] active:bg-[#45a616] transition-colors"
             style={{ height: '52px' }}
           >
             Checkout ({cartCount} items)
-          </button>
+          </LoadingButton>
         </div>
 
       </div>

@@ -2,32 +2,48 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { dummyProducts, categories } from '../data/products';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 import useProducts from '../hooks/useProducts';
 import ProductCardSkeleton from '../components/ProductCardSkeleton';
 import ErrorMessage from '../components/ErrorMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 import SearchBar from '../components/SearchBar';
+import FilterDrawer from '../components/FilterDrawer';
+
 
 const ProductsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { savedItems, saveForLater, removeFromSaved } = useCart();
+  const { isWishlisted, toggleWishlist } = useWishlist();
+
+  // Helper to get arrays from params
+  const getParamArray = (paramName) => {
+    const val = searchParams.get(paramName);
+    return val ? val.split(',') : [];
+  };
 
   // Search & initial category from URL query parameters
   const searchQuery = searchParams.get('search') || '';
   const initialCategory = searchParams.get('category') || '';
+  const initialBrands = getParamArray('brand');
+  const initialFeatures = getParamArray('features');
+  const initialMinPrice = searchParams.get('minPrice') || '0';
+  const initialMaxPrice = searchParams.get('maxPrice') || '1200';
+  const initialCondition = searchParams.get('condition') || 'Any';
+  const initialRatings = getParamArray('ratings').map(Number);
+  const initialVerified = searchParams.get('verified') === 'true';
 
   // --- FILTERS STATE ---
   const [activeCategory, setActiveCategory] = useState(initialCategory);
-  const [selectedBrands, setSelectedBrands] = useState([]);
-  const [selectedFeatures, setSelectedFeatures] = useState([]);
-  const [minPrice, setMinPrice] = useState('0');
-  const [maxPrice, setMaxPrice] = useState('1200');
-  const [appliedMinPrice, setAppliedMinPrice] = useState('0');
-  const [appliedMaxPrice, setAppliedMaxPrice] = useState('999999');
-  const [condition, setCondition] = useState('Any');
-  const [selectedRatings, setSelectedRatings] = useState([]);
-  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [selectedBrands, setSelectedBrands] = useState(initialBrands);
+  const [selectedFeatures, setSelectedFeatures] = useState(initialFeatures);
+  const [minPrice, setMinPrice] = useState(initialMinPrice);
+  const [maxPrice, setMaxPrice] = useState(initialMaxPrice);
+  const [appliedMinPrice, setAppliedMinPrice] = useState(initialMinPrice);
+  const [appliedMaxPrice, setAppliedMaxPrice] = useState(initialMaxPrice === '1200' ? '999999' : initialMaxPrice);
+  const [condition, setCondition] = useState(initialCondition);
+  const [selectedRatings, setSelectedRatings] = useState(initialRatings);
+  const [verifiedOnly, setVerifiedOnly] = useState(initialVerified);
 
   // --- PAGINATION & SEARCH STATES ---
   const [page, setPage] = useState(1);
@@ -49,11 +65,18 @@ const ProductsPage = () => {
     return sortMapInv[initialSort] || 'Featured';
   });
 
-  // Sync state from URL query parameters
+  // Sync state from URL query parameters (triggered on back/forward or searchParams change)
   useEffect(() => {
     const categoryFromUrl = searchParams.get('category') || '';
     const searchFromUrl = searchParams.get('search') || '';
     const sortFromUrl = searchParams.get('sort') || 'newest';
+    const brandsFromUrl = getParamArray('brand');
+    const featuresFromUrl = getParamArray('features');
+    const minPriceFromUrl = searchParams.get('minPrice') || '0';
+    const maxPriceFromUrl = searchParams.get('maxPrice') || '1200';
+    const conditionFromUrl = searchParams.get('condition') || 'Any';
+    const ratingsFromUrl = getParamArray('ratings').map(Number);
+    const verifiedFromUrl = searchParams.get('verified') === 'true';
 
     if (categoryFromUrl !== activeCategory) {
       setActiveCategory(categoryFromUrl);
@@ -65,27 +88,44 @@ const ProductsPage = () => {
     if (mappedSort !== sortOption) {
       setSortOption(mappedSort);
     }
-  }, [searchParams, activeCategory, localSearch, sortOption, sortMapInv]);
 
-  // Update URL query parameters when category, search, or sortOption changes
+    if (JSON.stringify(brandsFromUrl) !== JSON.stringify(selectedBrands)) {
+      setSelectedBrands(brandsFromUrl);
+    }
+    if (JSON.stringify(featuresFromUrl) !== JSON.stringify(selectedFeatures)) {
+      setSelectedFeatures(featuresFromUrl);
+    }
+    if (minPriceFromUrl !== minPrice) {
+      setMinPrice(minPriceFromUrl);
+    }
+    if (minPriceFromUrl !== appliedMinPrice) {
+      setAppliedMinPrice(minPriceFromUrl);
+    }
+    if (maxPriceFromUrl !== maxPrice) {
+      setMaxPrice(maxPriceFromUrl);
+    }
+    const targetAppliedMax = maxPriceFromUrl === '1200' ? '999999' : maxPriceFromUrl;
+    if (targetAppliedMax !== appliedMaxPrice) {
+      setAppliedMaxPrice(targetAppliedMax);
+    }
+    if (conditionFromUrl !== condition) {
+      setCondition(conditionFromUrl);
+    }
+    if (JSON.stringify(ratingsFromUrl) !== JSON.stringify(selectedRatings)) {
+      setSelectedRatings(ratingsFromUrl);
+    }
+    if (verifiedFromUrl !== verifiedOnly) {
+      setVerifiedOnly(verifiedFromUrl);
+    }
+  }, [searchParams]);
+
+  // Update URL query parameters when filters change
   useEffect(() => {
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams();
     
-    // category
-    if (activeCategory) {
-      params.set('category', activeCategory);
-    } else {
-      params.delete('category');
-    }
-
-    // search
-    if (localSearch) {
-      params.set('search', localSearch);
-    } else {
-      params.delete('search');
-    }
-
-    // sort
+    if (activeCategory) params.set('category', activeCategory);
+    if (localSearch) params.set('search', localSearch);
+    
     const sortMap = {
       'Featured': 'newest',
       'Newest': 'newest',
@@ -96,8 +136,28 @@ const ProductsPage = () => {
     const sortVal = sortMap[sortOption] || 'newest';
     if (sortVal && sortVal !== 'newest') {
       params.set('sort', sortVal);
-    } else {
-      params.delete('sort');
+    }
+
+    if (selectedBrands.length > 0) {
+      params.set('brand', selectedBrands.join(','));
+    }
+    if (selectedFeatures.length > 0) {
+      params.set('features', selectedFeatures.join(','));
+    }
+    if (appliedMinPrice !== '0') {
+      params.set('minPrice', appliedMinPrice);
+    }
+    if (appliedMaxPrice !== '999999' && appliedMaxPrice !== '1200') {
+      params.set('maxPrice', appliedMaxPrice);
+    }
+    if (condition !== 'Any') {
+      params.set('condition', condition);
+    }
+    if (selectedRatings.length > 0) {
+      params.set('ratings', selectedRatings.join(','));
+    }
+    if (verifiedOnly) {
+      params.set('verified', 'true');
     }
 
     const currentParamsStr = searchParams.toString();
@@ -105,7 +165,18 @@ const ProductsPage = () => {
     if (currentParamsStr !== newParamsStr) {
       setSearchParams(params);
     }
-  }, [activeCategory, localSearch, sortOption, searchParams, setSearchParams]);
+  }, [
+    activeCategory,
+    localSearch,
+    sortOption,
+    selectedBrands,
+    selectedFeatures,
+    appliedMinPrice,
+    appliedMaxPrice,
+    condition,
+    selectedRatings,
+    verifiedOnly
+  ]);
   
   // --- COLLAPSIBLE SIDEBAR SECTIONS ---
   const [collapsedSections, setCollapsedSections] = useState({
@@ -319,15 +390,6 @@ const ProductsPage = () => {
     return stars;
   };
 
-  // Wishlist actions
-  const toggleWishlist = (product) => {
-    const isSaved = savedItems.some((item) => item.id === product.id);
-    if (isSaved) {
-      removeFromSaved(product.id);
-    } else {
-      saveForLater(product);
-    }
-  };
 
   return (
     <div className="w-full text-textPrimary animate-fadeIn pb-12">
@@ -887,7 +949,7 @@ const ProductsPage = () => {
             /* --- GRID VIEW RENDERING --- */
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-sans select-none">
               {products.map((product) => {
-                const isSaved = savedItems.some((item) => item.id === product.id);
+                const isSaved = isWishlisted(product.id);
                 return (
                   <div
                     key={product.id}
@@ -898,7 +960,7 @@ const ProductsPage = () => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        toggleWishlist(product);
+                        toggleWishlist(product.id);
                       }}
                       className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white shadow-card flex items-center justify-center border border-borderCustom hover:scale-105 transition-transform"
                       aria-label="Wishlist"
@@ -966,7 +1028,7 @@ const ProductsPage = () => {
             /* --- LIST VIEW RENDERING --- */
             <div className="flex flex-col bg-white border border-borderCustom rounded-lg divide-y divide-borderCustom shadow-sm font-sans select-none">
               {products.map((product) => {
-                const isSaved = savedItems.some((item) => item.id === product.id);
+                const isSaved = isWishlisted(product.id);
                 return (
                   <div
                     key={product.id}
@@ -1024,7 +1086,7 @@ const ProductsPage = () => {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          toggleWishlist(product);
+                          toggleWishlist(product.id);
                         }}
                         className="w-8 h-8 rounded-full bg-white shadow-card flex items-center justify-center border border-borderCustom hover:scale-105 transition-transform"
                         aria-label="Wishlist"
@@ -1134,211 +1196,32 @@ const ProductsPage = () => {
       </div>
 
       {/* --- MOBILE BOTTOM FILTER DRAWER --- */}
-      {isMobileDrawerOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end font-sans">
-          {/* Backdrop */}
-          <div
-            onClick={() => setIsMobileDrawerOpen(false)}
-            className="absolute inset-0 bg-black/50 transition-opacity animate-fadeIn"
-          />
-
-          {/* Drawer Content */}
-          <div className="relative bg-white rounded-t-2xl max-h-[85vh] overflow-y-auto p-5 shadow-2xl flex flex-col z-10 animate-slideUp">
-            {/* Header */}
-            <div className="flex justify-between items-center pb-3 border-b border-borderCustom mb-4 flex-shrink-0">
-              <h3 className="text-subtitle font-bold text-textPrimary flex items-center gap-1.5">
-                Filter & Sort
-                {activeFiltersCount > 0 && (
-                  <span className="bg-primary text-white text-[11px] px-1.5 py-0.5 rounded-full">
-                    {activeFiltersCount}
-                  </span>
-                )}
-              </h3>
-              <button
-                onClick={() => setIsMobileDrawerOpen(false)}
-                className="text-textMuted hover:text-textPrimary text-lg font-bold font-mono p-1"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Scrollable Filters */}
-            <div className="flex-1 overflow-y-auto space-y-5 pr-1 pb-4">
-              
-              {/* Search */}
-              <div>
-                <h4 className="text-body font-bold text-textPrimary mb-2">Search</h4>
-                <SearchBar
-                  initialValue={localSearch}
-                  onSearch={(q) => setLocalSearch(q)}
-                  placeholder="Search in page..."
-                  className="w-full border border-borderCustom rounded px-3 py-1.5 text-body-sm text-textPrimary focus:outline-none focus:border-primary placeholder-textMuted"
-                  loading={loading}
-                />
-              </div>
-
-              {/* Category */}
-              <div>
-                <h4 className="text-body font-bold text-textPrimary mb-2">Category</h4>
-                <div className="flex flex-wrap gap-2">
-                  {['Mobile accessory', 'Electronics', 'Smartphones', 'Modern tech', 'Fashion'].map((cat) => {
-                    const isSel = activeCategory === cat;
-                    return (
-                      <button
-                        key={cat}
-                        onClick={() => handleCategoryClick(cat)}
-                        className={`px-3 py-1 rounded-full text-body-sm transition-colors border ${
-                          isSel
-                            ? 'bg-primary text-white border-primary'
-                            : 'bg-white text-textSecondary border-borderCustom'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Brands */}
-              <div>
-                <h4 className="text-body font-bold text-textPrimary mb-2">Brands</h4>
-                <div className="grid grid-cols-2 gap-2">
-                  {['Samsung', 'Apple', 'Huawei', 'Poco', 'Lenovo'].map((brand) => (
-                    <label key={brand} className="flex items-center gap-2 text-body-sm text-textSecondary p-2 border border-borderCustom rounded bg-gray-50 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedBrands.includes(brand)}
-                        onChange={() => handleBrandChange(brand)}
-                        className="w-4 h-4 accent-primary"
-                      />
-                      <span>{brand}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Features */}
-              <div>
-                <h4 className="text-body font-bold text-textPrimary mb-2">Features</h4>
-                <div className="grid grid-cols-2 gap-2">
-                  {['Metallic', 'Plastic cover', '8GB Ram', 'Super power', 'Large Memory'].map((feat) => (
-                    <label key={feat} className="flex items-center gap-2 text-body-sm text-textSecondary p-2 border border-borderCustom rounded bg-gray-50 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedFeatures.includes(feat)}
-                        onChange={() => handleFeatureChange(feat)}
-                        className="w-4 h-4 accent-primary"
-                      />
-                      <span>{feat}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Price Range */}
-              <div>
-                <h4 className="text-body font-bold text-textPrimary mb-2">Price Range</h4>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="number"
-                    value={minPrice}
-                    onChange={(e) => setMinPrice(e.target.value)}
-                    placeholder="Min"
-                    className="flex-1 border border-borderCustom rounded px-3 py-1.5 text-body-sm"
-                  />
-                  <span className="text-textSecondary">-</span>
-                  <input
-                    type="number"
-                    value={maxPrice}
-                    onChange={(e) => setMaxPrice(e.target.value)}
-                    placeholder="Max"
-                    className="flex-1 border border-borderCustom rounded px-3 py-1.5 text-body-sm"
-                  />
-                </div>
-              </div>
-
-              {/* Condition */}
-              <div>
-                <h4 className="text-body font-bold text-textPrimary mb-2">Condition</h4>
-                <div className="flex flex-wrap gap-2">
-                  {['Any', 'Refurbished', 'Brand new', 'Old items'].map((cond) => (
-                    <button
-                      key={cond}
-                      onClick={() => setCondition(cond)}
-                      className={`px-3 py-1 rounded text-body-sm border ${
-                        condition === cond
-                          ? 'bg-primary text-white border-primary'
-                          : 'bg-white text-textSecondary border-borderCustom'
-                      }`}
-                    >
-                      {cond}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Ratings */}
-              <div>
-                <h4 className="text-body font-bold text-textPrimary mb-2">Ratings</h4>
-                <div className="flex flex-wrap gap-2">
-                  {[5, 4, 3, 2].map((stars) => {
-                    const isSel = selectedRatings.includes(stars);
-                    return (
-                      <button
-                        key={stars}
-                        onClick={() => handleRatingChange(stars)}
-                        className={`px-3 py-1 rounded flex items-center gap-1 border ${
-                          isSel
-                            ? 'bg-primary text-white border-primary'
-                            : 'bg-white text-textSecondary border-borderCustom'
-                        }`}
-                      >
-                        <span className="text-[#FAAD14] text-[12px]">★</span>
-                        <span className="text-body-sm font-semibold">{stars}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Verified Only Checkbox */}
-              <div>
-                <label className="flex items-center gap-2.5 text-body-sm font-semibold text-textPrimary cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={verifiedOnly}
-                    onChange={(e) => setVerifiedOnly(e.target.checked)}
-                    className="w-5 h-5 accent-primary border-borderCustom rounded"
-                  />
-                  <span>Show Verified Sellers Only</span>
-                </label>
-              </div>
-
-            </div>
-
-            {/* Apply & Clear buttons */}
-            <div className="flex gap-3 pt-3 border-t border-borderCustom mt-auto bg-white flex-shrink-0">
-              <button
-                onClick={clearAllFilters}
-                className="flex-1 py-2.5 rounded border border-borderCustom font-bold text-textSecondary text-body-sm hover:bg-gray-50 transition-colors"
-              >
-                Clear All
-              </button>
-              <button
-                onClick={() => {
-                  applyPriceRange();
-                  setIsMobileDrawerOpen(false);
-                }}
-                className="flex-1 py-2.5 rounded bg-primary text-white font-bold text-body-sm hover:bg-primaryHover transition-colors"
-              >
-                Apply Filters
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
+      <FilterDrawer
+        isOpen={isMobileDrawerOpen}
+        onClose={() => setIsMobileDrawerOpen(false)}
+        localSearch={localSearch}
+        setLocalSearch={setLocalSearch}
+        activeCategory={activeCategory}
+        handleCategoryClick={handleCategoryClick}
+        selectedBrands={selectedBrands}
+        handleBrandChange={handleBrandChange}
+        selectedFeatures={selectedFeatures}
+        handleFeatureChange={handleFeatureChange}
+        minPrice={minPrice}
+        setMinPrice={setMinPrice}
+        maxPrice={maxPrice}
+        setMaxPrice={setMaxPrice}
+        condition={condition}
+        setCondition={setCondition}
+        selectedRatings={selectedRatings}
+        handleRatingChange={handleRatingChange}
+        verifiedOnly={verifiedOnly}
+        setVerifiedOnly={setVerifiedOnly}
+        clearAllFilters={clearAllFilters}
+        applyPriceRange={applyPriceRange}
+        activeFiltersCount={activeFiltersCount}
+        loading={loading}
+      />
 
     </div>
   );

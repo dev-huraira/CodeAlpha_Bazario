@@ -18,8 +18,8 @@ export const getAllProducts = async (params) => {
   return response.data;
 };
 
-export const getProductById = async (id) => {
-  const response = await api.get(`/products/${id}`);
+export const getProductById = async (id, params) => {
+  const response = await api.get(`/products/${id}`, { params });
   return response.data;
 };
 

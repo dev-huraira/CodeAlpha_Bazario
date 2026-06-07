@@ -20,6 +20,8 @@ const ProductDetailPage = () => {
   const [activeTab, setActiveTab] = useState('Description');
   const [selectedImage, setSelectedImage] = useState('');
   const [notification, setNotification] = useState('');
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+
 
   // Generate 6 variation thumbnails for premium visual display
   const thumbnails = useMemo(() => {
@@ -218,11 +220,14 @@ const ProductDetailPage = () => {
             </span>
 
             {/* Main Product Image */}
-            <div className="w-full aspect-square border border-borderCustom rounded-lg bg-white flex items-center justify-center p-6 overflow-hidden select-none shadow-sm">
+            <div 
+              onClick={() => setIsLightboxOpen(true)}
+              className="w-full aspect-square border border-borderCustom rounded-lg bg-white flex items-center justify-center p-6 overflow-hidden select-none shadow-sm cursor-zoom-in"
+            >
               <img
                 src={selectedImage || product.image}
                 alt={product.name}
-                className="max-h-full max-w-full object-contain transition-all duration-300"
+                className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-150"
               />
             </div>
           </div>
@@ -741,6 +746,31 @@ const ProductDetailPage = () => {
           Shop now
         </button>
       </div>
+
+      {/* Lightbox Modal */}
+      {isLightboxOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 animate-fadeIn">
+          {/* Close Button */}
+          <button
+            onClick={() => setIsLightboxOpen(false)}
+            className="absolute top-6 right-6 text-white text-3xl font-bold font-mono focus:outline-none hover:text-gray-300 transition-colors z-50"
+            aria-label="Close lightbox"
+          >
+            ✕
+          </button>
+          {/* Backdrop click */}
+          <div
+            onClick={() => setIsLightboxOpen(false)}
+            className="absolute inset-0 cursor-zoom-out"
+          />
+          {/* Lightbox Image */}
+          <img
+            src={selectedImage || product.image}
+            alt={product.name}
+            className="max-h-[90vh] max-w-[90vw] object-contain z-10 animate-scaleIn rounded select-none"
+          />
+        </div>
+      )}
 
     </div>
   );
