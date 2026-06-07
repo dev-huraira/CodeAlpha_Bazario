@@ -6,7 +6,8 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String,
       required: [true, 'User name is required'],
-      trim: true
+      trim: true,
+      minlength: [2, 'Name must be at least 2 characters long']
     },
     email: {
       type: String,

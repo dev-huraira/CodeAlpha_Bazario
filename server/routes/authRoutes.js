@@ -5,11 +5,13 @@ import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// Helper to generate JWT token
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: '30d'
-  });
+// Helper to generate JWT token with id and role, expiring in 7 days
+const generateToken = (user) => {
+  return jwt.sign(
+    { id: user._id, role: user.role },
+    process.env.JWT_SECRET || 'bazario_jwt_secret_2024_change_in_prod',
+    { expiresIn: '7d' }
+  );
 };
 
 /**
@@ -21,46 +23,30 @@ router.post('/register', async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
 
-    // Validation
-    if (!name || !email || !password) {
-      res.status(400);
-      throw new Error('Please enter all fields (name, email, password)');
-    }
-
-    if (password.length < 6) {
-      res.status(400);
-      throw new Error('Password must be at least 6 characters long');
-    }
-
-    // Check if user already exists
-    const userExists = await User.findOne({ email });
+    // Check if email already exists
+    const userExists = await User.findOne({ email: email?.toLowerCase() });
     if (userExists) {
       res.status(400);
-      throw new Error('User already exists with this email');
+      throw new Error('Email already registered');
     }
 
-    // Create new user
+    // Create new user (User schema handles validating name minLength and password minlength)
     const user = await User.create({
       name,
       email,
       password
     });
 
-    if (user) {
-      res.status(201).json({
-        success: true,
-        token: generateToken(user._id),
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          role: user.role
-        }
-      });
-    } else {
-      res.status(400);
-      throw new Error('Invalid user data provided');
-    }
+    res.status(201).json({
+      success: true,
+      token: generateToken(user),
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role
+      }
+    });
   } catch (error) {
     next(error);
   }
@@ -75,14 +61,13 @@ router.post('/login', async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
-    // Validation
     if (!email || !password) {
       res.status(400);
       throw new Error('Please enter email and password');
     }
 
     // Find user by email
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.toLowerCase() });
 
     // Validate email & password matches
     if (user && (await user.comparePassword(password))) {
@@ -93,7 +78,7 @@ router.post('/login', async (req, res, next) => {
 
       res.json({
         success: true,
-        token: generateToken(user._id),
+        token: generateToken(user),
         user: {
           id: user._id,
           name: user.name,
@@ -117,9 +102,21 @@ router.post('/login', async (req, res, next) => {
  */
 router.get('/me', protect, async (req, res, next) => {
   try {
+    // req.user has decoded payload (id, role). Fetch fresh info excluding password
+    const user = await User.findById(req.user.id).select('-password');
+    if (!user) {
+      res.status(404);
+      throw new Error('User not found');
+    }
+
     res.json({
       success: true,
-      user: req.user
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role
+      }
     });
   } catch (error) {
     next(error);

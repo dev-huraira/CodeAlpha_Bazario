@@ -1,7 +1,6 @@
 import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
 
-// Protect routes - Verify token & attach user to req
+// Protect routes - Verify token & attach decoded payload to req.user
 export const protect = async (req, res, next) => {
   let token;
 
@@ -15,40 +14,33 @@ export const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
 
       // Decode/Verify token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'bazario_jwt_secret_2024_change_in_prod');
 
-      // Fetch user from DB excluding password field and attach to req.user
-      req.user = await User.findById(decoded.id).select('-password');
-
-      if (!req.user) {
-        res.status(401);
-        return next(new Error('Not authorized, user not found'));
-      }
-
-      if (!req.user.isActive) {
-        res.status(401);
-        return next(new Error('Not authorized, user account is inactive'));
-      }
+      // Attach decoded payload directly to req.user
+      req.user = decoded;
 
       return next();
     } catch (error) {
       res.status(401);
-      return next(new Error('Not authorized, token verification failed'));
+      return next(new Error('Not authorized'));
     }
   }
 
   if (!token) {
     res.status(401);
-    return next(new Error('Not authorized, no token provided'));
+    return next(new Error('Not authorized'));
   }
 };
 
 // Admin middleware - restrict access to admin users
-export const admin = (req, res, next) => {
+export const adminMiddleware = (req, res, next) => {
   if (req.user && req.user.role === 'admin') {
     next();
   } else {
     res.status(403);
-    next(new Error('Access denied: Admin permissions required'));
+    next(new Error('Admin access required'));
   }
 };
+
+// Export admin alias to remain compatible with existing product routes import
+export const admin = adminMiddleware;

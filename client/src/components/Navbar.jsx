@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import NavbarMobile from './NavbarMobile';
 import SearchBar from './SearchBar';
 
@@ -18,6 +19,7 @@ const categories = [
 
 const Navbar = () => {
   const { cartCount } = useCart();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -32,12 +34,14 @@ const Navbar = () => {
   const [activeLangCurrencyDropdown, setActiveLangCurrencyDropdown] = useState(false);
   const [activeShipDropdown, setActiveShipDropdown] = useState(false);
   const [activeHelpDropdown, setActiveHelpDropdown] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   // Refs for clicking outside to close
   const megaMenuRef = useRef(null);
   const langDropdownRef = useRef(null);
   const shipDropdownRef = useRef(null);
   const helpDropdownRef = useRef(null);
+  const profileDropdownRef = useRef(null);
 
   // Close menus when location changes
   useEffect(() => {
@@ -46,6 +50,7 @@ const Navbar = () => {
     setActiveLangCurrencyDropdown(false);
     setActiveShipDropdown(false);
     setActiveHelpDropdown(false);
+    setIsProfileOpen(false);
   }, [location]);
 
   // Sync search state from URL search parameters
@@ -68,6 +73,9 @@ const Navbar = () => {
       }
       if (helpDropdownRef.current && !helpDropdownRef.current.contains(event.target)) {
         setActiveHelpDropdown(false);
+      }
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(event.target)) {
+        setIsProfileOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -154,12 +162,57 @@ const Navbar = () => {
             {/* Right Icons Navigation */}
             <div className="flex items-center gap-6 shrink-0">
               {/* Profile */}
-              <Link to="/login" className="flex flex-col items-center group text-textSecondary hover:text-primary transition-all">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-6 h-6 group-hover:scale-105 transition-transform">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                </svg>
-                <span className="text-[12px] mt-1 font-medium select-none">Profile</span>
-              </Link>
+              {user ? (
+                <div className="relative font-sans" ref={profileDropdownRef}>
+                  <button
+                    onClick={() => setIsProfileOpen(!isProfileOpen)}
+                    className="flex flex-col items-center group text-textSecondary hover:text-primary focus:outline-none transition-all"
+                  >
+                    <div className="w-6 h-6 rounded-full bg-primary/10 border border-primary/20 text-primary flex items-center justify-center font-bold text-xs select-none">
+                      {user.name.charAt(0).toUpperCase()}
+                    </div>
+                    <span className="text-[12px] mt-1 font-medium select-none truncate max-w-[80px]">
+                      {user.name.split(' ')[0]}
+                    </span>
+                  </button>
+                  {isProfileOpen && (
+                    <div className="absolute right-0 mt-2 bg-white border border-borderCustom shadow-md rounded-md py-1.5 w-[140px] z-50 text-left font-normal animate-fadeIn">
+                      {user.role === 'admin' && (
+                        <Link to="/products" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary transition-colors">
+                          Admin Panel
+                        </Link>
+                      )}
+                      <Link to="/products" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary transition-colors">
+                        My Orders
+                      </Link>
+                      <button
+                        onClick={() => {
+                          logout();
+                          setIsProfileOpen(false);
+                        }}
+                        className="w-full text-left block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary transition-colors font-medium focus:outline-none"
+                      >
+                        Logout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <>
+                  <Link to="/login" className="flex flex-col items-center group text-textSecondary hover:text-primary transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-6 h-6 group-hover:scale-105 transition-transform">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                    <span className="text-[12px] mt-1 font-medium select-none">Login</span>
+                  </Link>
+                  <Link to="/register" className="flex flex-col items-center group text-textSecondary hover:text-primary transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-6 h-6 group-hover:scale-105 transition-transform">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235A8.25 8.25 0 0114.89 16c2.63 0 4.867 1.24 6.275 3.149M4 19.235A8.228 8.228 0 0012 20.25a8.227 8.227 0 007.165-4.135" />
+                    </svg>
+                    <span className="text-[12px] mt-1 font-medium select-none">Register</span>
+                  </Link>
+                </>
+              )}
 
               {/* Message */}
               <Link to="/products" className="flex flex-col items-center group text-textSecondary hover:text-primary transition-all">
@@ -308,17 +361,33 @@ const Navbar = () => {
             {/* Header: User Welcome Info */}
             <div className="flex flex-col gap-3 px-4 py-5 bg-[#F5F5F5] border-b border-borderCustom">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                    </svg>
+                {user ? (
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold">
+                      {user.name.charAt(0).toUpperCase()}
+                    </div>
+                    <div>
+                      <div className="text-body font-semibold text-textPrimary truncate max-w-[140px]">{user.name}</div>
+                      <div className="text-[11px] text-textSecondary">{user.role}</div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-body font-semibold text-textPrimary">Sign in | Register</div>
-                    <div className="text-[11px] text-textSecondary">Manage your account</div>
-                  </div>
-                </div>
+                ) : (
+                  <Link 
+                    to="/login"
+                    onClick={() => setIsMobileSidebarOpen(false)}
+                    className="flex items-center gap-3 hover:opacity-85"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div className="text-body font-semibold text-textPrimary">Sign in | Register</div>
+                      <div className="text-[11px] text-textSecondary">Manage your account</div>
+                    </div>
+                  </Link>
+                )}
                 
                 {/* Close Button */}
                 <button 
@@ -342,16 +411,35 @@ const Navbar = () => {
                 <Link to="/products" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
                   <span>Hot offers</span>
                 </Link>
-                <Link to="/products" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
-                  <span>Gift boxes</span>
-                </Link>
-                <Link to="/products" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
-                  <span>Projects</span>
-                </Link>
+                {user && (
+                  <Link to="/products" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
+                    <span>My Orders</span>
+                  </Link>
+                )}
                 <Link to="/cart" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary justify-between">
                   <span>My Cart</span>
                   {cartCount > 0 && <span className="bg-danger text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{cartCount}</span>}
                 </Link>
+                {user ? (
+                  <button
+                    onClick={() => {
+                      logout();
+                      setIsMobileSidebarOpen(false);
+                    }}
+                    className="w-full text-left flex items-center gap-3 px-4 py-2.5 text-body font-medium text-danger hover:bg-gray-50 transition-colors font-sans focus:outline-none"
+                  >
+                    <span>Logout</span>
+                  </button>
+                ) : (
+                  <>
+                    <Link to="/login" onClick={() => setIsMobileSidebarOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
+                      <span>Login</span>
+                    </Link>
+                    <Link to="/register" onClick={() => setIsMobileSidebarOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
+                      <span>Register</span>
+                    </Link>
+                  </>
+                )}
               </nav>
 
               <div className="px-4 pt-4 py-2 text-[12px] font-bold text-textSecondary uppercase tracking-wider">Categories</div>
