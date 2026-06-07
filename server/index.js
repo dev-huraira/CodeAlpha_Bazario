@@ -2,6 +2,13 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+// Import Route Handlers and Middlewares
+import productRoutes from './routes/productRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import errorHandler from './middleware/errorHandler.js';
 
 // Initialize dotenv environment variables
 dotenv.config();
@@ -9,39 +16,62 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
+// Resolve __dirname in ES Modules context
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Middlewares
 app.use(cors());
 app.use(express.json());
 
-// Main status route
+// Base status route
 app.get('/', (req, res) => {
   res.json({
+    success: true,
     message: "Bazario API running ✓",
     version: "1.0.0"
   });
 });
 
-// A test API prefix route
-app.get('/api', (req, res) => {
-  res.json({
-    message: "Welcome to Bazario API endpoints base ✓"
+// API Prefix routes
+app.use('/api/products', productRoutes);
+app.use('/api/auth', authRoutes);
+
+// Serve static assets in production
+if (process.env.NODE_ENV === 'production') {
+  const clientBuildPath = path.join(__dirname, '../client/dist');
+  app.use(express.static(clientBuildPath));
+
+  // Catch-all route to serve the React frontend app index.html for any client-side routes
+  app.get('*', (req, res) => {
+    res.sendFile(path.resolve(clientBuildPath, 'index.html'));
   });
-});
+} else {
+  // Catch-all route for development showing 404 for unknown endpoints
+  app.use('*', (req, res, next) => {
+    res.status(404);
+    next(new Error(`Endpoint not found: ${req.method} ${req.originalUrl}`));
+  });
+}
+
+// Global Error Handler Middleware (MUST be registered last)
+app.use(errorHandler);
 
 // Database connection helper
 const connectDB = async () => {
   const mongoUri = process.env.MONGO_URI;
   if (!mongoUri || mongoUri.includes('your_mongodb_atlas_uri_here')) {
-    console.warn('\n⚠️  MongoDB URI not configured or using default placeholder.');
-    console.warn('   Please update MONGO_URI in server/.env to enable database features.\n');
-    return;
+    console.error('\n❌ ERROR: MongoDB URI is not configured.');
+    console.error('   Please provide a valid MONGO_URI in server/.env\n');
+    process.exit(1);
   }
-  
+
   try {
     await mongoose.connect(mongoUri);
     console.log('💚 MongoDB connected successfully.');
   } catch (error) {
     console.error('❌ MongoDB connection error:', error.message);
+    process.exit(1); // Exit process on database connection failure
   }
 };
 
@@ -50,3 +80,4 @@ app.listen(PORT, async () => {
   console.log(`🚀 Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
   await connectDB();
 });
+
