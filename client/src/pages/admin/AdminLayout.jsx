@@ -1,16 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
+import { getOrderStats } from '../../api';
 
 const AdminLayout = () => {
   const location = useLocation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [pendingCount, setPendingCount] = useState(0);
+
+  const fetchPendingCount = async () => {
+    try {
+      const data = await getOrderStats();
+      if (data.success && data.stats) {
+        setPendingCount(data.stats.pendingOrders || 0);
+      }
+    } catch (err) {
+      console.error('Error fetching pending orders in layout:', err);
+    }
+  };
+
+  useEffect(() => {
+    fetchPendingCount();
+    // Refetch when location changes or poll every 20s
+    const timer = setInterval(fetchPendingCount, 20000);
+    return () => clearInterval(timer);
+  }, [location.pathname]);
 
   const navItems = [
     { name: 'Dashboard', path: '/admin', icon: '📊' },
     { name: 'Products', path: '/admin/products', icon: '📦' },
     { name: 'Add Product', path: '/admin/products/add', icon: '➕' },
     { name: 'Users', path: '/admin/users', icon: '👥', isPlaceholder: true },
-    { name: 'Orders', path: '/admin/orders', icon: '📋', isPlaceholder: true },
+    { name: 'Orders', path: '/admin/orders', icon: '📋' },
   ];
 
   // Find active item name for mobile header display
@@ -59,6 +79,11 @@ const AdminLayout = () => {
               >
                 <span className="text-section leading-none">{item.icon}</span>
                 <span>{item.name}</span>
+                {item.name === 'Orders' && pendingCount > 0 && (
+                  <span className="ml-2 bg-[#FA8C16] text-white text-[10px] font-bold px-2 py-0.5 rounded-full select-none animate-pulse">
+                    {pendingCount}
+                  </span>
+                )}
                 {item.isPlaceholder && (
                   <span className="ml-auto text-[10px] bg-gray-100 text-gray-500 py-0.5 px-1.5 rounded">
                     Soon
@@ -111,6 +136,11 @@ const AdminLayout = () => {
                 >
                   <span className="text-section leading-none">{item.icon}</span>
                   <span>{item.name}</span>
+                  {item.name === 'Orders' && pendingCount > 0 && (
+                    <span className="ml-auto bg-[#FA8C16] text-white text-[10px] font-bold px-2 py-0.5 rounded-full select-none animate-pulse">
+                      {pendingCount}
+                    </span>
+                  )}
                   {item.isPlaceholder && (
                     <span className="ml-auto text-[10px] bg-gray-100 text-gray-500 py-0.5 px-1.5 rounded">
                       Soon

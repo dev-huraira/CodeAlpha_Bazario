@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { getAllProducts, deleteProduct } from '../../api';
+import { getAllProducts, deleteProduct, getAllOrders, getOrderStats } from '../../api';
 import { useToast } from '../../context/ToastContext';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import OrderStatusBadge from '../../components/OrderStatusBadge';
 
 const AdminDashboard = () => {
   const [products, setProducts] = useState([]);
+  const [orderStats, setOrderStats] = useState(null);
+  const [recentOrders, setRecentOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const { showToast } = useToast();
@@ -21,6 +24,19 @@ const AdminDashboard = () => {
         setProducts(data.products);
       } else {
         setError('Failed to fetch dashboard data.');
+        return;
+      }
+
+      // Fetch order stats
+      const statsRes = await getOrderStats();
+      if (statsRes.success) {
+        setOrderStats(statsRes.stats);
+      }
+
+      // Fetch recent orders
+      const ordersRes = await getAllOrders({ limit: 5 });
+      if (ordersRes.success) {
+        setRecentOrders(ordersRes.orders || []);
       }
     } catch (err) {
       console.error(err);
@@ -91,49 +107,107 @@ const AdminDashboard = () => {
         <p className="text-textSecondary text-body-sm">Welcome to your admin control center.</p>
       </div>
 
-      {/* Stats Row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* Card 1: Total Products */}
-        <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
-          <div className="w-12 h-12 bg-blue-50 border border-blue-100 rounded-full flex items-center justify-center text-primary text-section">
-            📦
+      {/* Product Stats Row */}
+      <div>
+        <h2 className="text-body font-bold text-textSecondary uppercase tracking-wider mb-3 select-none text-xs">Inventory Stats</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* Card 1: Total Products */}
+          <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 bg-blue-50 border border-blue-100 rounded-full flex items-center justify-center text-primary text-section">
+              📦
+            </div>
+            <div>
+              <div className="text-textSecondary text-body-sm font-medium">Total Products</div>
+              <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{totalCount}</div>
+            </div>
           </div>
-          <div>
-            <div className="text-textSecondary text-body-sm font-medium">Total Products</div>
-            <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{totalCount}</div>
+
+          {/* Card 2: Active Products */}
+          <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 bg-green-50 border border-green-100 rounded-full flex items-center justify-center text-success text-section">
+              ✅
+            </div>
+            <div>
+              <div className="text-textSecondary text-body-sm font-medium">Active Products</div>
+              <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{activeCount}</div>
+            </div>
+          </div>
+
+          {/* Card 3: Low Stock */}
+          <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 bg-orange-50 border border-orange-100 rounded-full flex items-center justify-center text-accent text-section">
+              ⚠️
+            </div>
+            <div>
+              <div className="text-textSecondary text-body-sm font-medium">Low Stock (&lt;5)</div>
+              <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{lowStockCount}</div>
+            </div>
+          </div>
+
+          {/* Card 4: Inactive */}
+          <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 bg-red-50 border border-red-100 rounded-full flex items-center justify-center text-danger text-section">
+              🗑️
+            </div>
+            <div>
+              <div className="text-textSecondary text-body-sm font-medium">Inactive Products</div>
+              <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{inactiveCount}</div>
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Card 2: Active Products */}
-        <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
-          <div className="w-12 h-12 bg-green-50 border border-green-100 rounded-full flex items-center justify-center text-success text-section">
-            ✅
+      {/* Order Stats Row */}
+      <div>
+        <h2 className="text-body font-bold text-textSecondary uppercase tracking-wider mb-3 select-none text-xs">Order & Sales Stats</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* Card 1: Total Orders */}
+          <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 bg-blue-50 border border-blue-100 rounded-full flex items-center justify-center text-primary text-section">
+              📋
+            </div>
+            <div>
+              <div className="text-textSecondary text-body-sm font-medium">Total Orders</div>
+              <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{orderStats?.totalOrders || 0}</div>
+            </div>
           </div>
-          <div>
-            <div className="text-textSecondary text-body-sm font-medium">Active Products</div>
-            <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{activeCount}</div>
-          </div>
-        </div>
 
-        {/* Card 3: Low Stock */}
-        <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
-          <div className="w-12 h-12 bg-orange-50 border border-orange-100 rounded-full flex items-center justify-center text-accent text-section">
-            ⚠️
+          {/* Card 2: Total Revenue */}
+          <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 bg-green-50 border border-green-100 rounded-full flex items-center justify-center text-success text-section">
+              💰
+            </div>
+            <div>
+              <div className="text-textSecondary text-body-sm font-medium">Total Revenue</div>
+              <div className="text-[28px] font-extrabold text-textPrimary leading-tight">
+                ${(orderStats?.totalRevenue || 0).toFixed(2)}
+              </div>
+            </div>
           </div>
-          <div>
-            <div className="text-textSecondary text-body-sm font-medium">Low Stock (&lt;5)</div>
-            <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{lowStockCount}</div>
-          </div>
-        </div>
 
-        {/* Card 4: Inactive */}
-        <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
-          <div className="w-12 h-12 bg-red-50 border border-red-100 rounded-full flex items-center justify-center text-danger text-section">
-            🗑️
-          </div>
-          <div>
-            <div className="text-textSecondary text-body-sm font-medium">Inactive Products</div>
-            <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{inactiveCount}</div>
+          {/* Card 3: Pending Orders */}
+          <Link 
+            to="/admin/orders?status=pending"
+            className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow cursor-pointer block"
+          >
+            <div className="w-12 h-12 bg-orange-50 border border-orange-100 rounded-full flex items-center justify-center text-accent text-section animate-pulse">
+              ⏳
+            </div>
+            <div>
+              <div className="text-textSecondary text-body-sm font-medium">Pending Orders</div>
+              <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{orderStats?.pendingOrders || 0}</div>
+            </div>
+          </Link>
+
+          {/* Card 4: Orders Shipped */}
+          <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5 flex items-center gap-4 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 bg-cyan-50 border border-cyan-100 rounded-full flex items-center justify-center text-cyan-600 text-section">
+              🚚
+            </div>
+            <div>
+              <div className="text-textSecondary text-body-sm font-medium">Orders Shipped</div>
+              <div className="text-[28px] font-extrabold text-textPrimary leading-tight">{orderStats?.shippedOrders || 0}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -234,6 +308,69 @@ const AdminDashboard = () => {
                     </td>
                   </tr>
                 ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* Recent Orders section */}
+      <div className="bg-white rounded-lg shadow-card border border-borderCustom p-5">
+        <div className="flex justify-between items-center mb-4 select-none">
+          <h2 className="text-subtitle font-bold text-textPrimary">Recent Orders</h2>
+          <Link
+            to="/admin/orders"
+            className="text-body-sm font-semibold text-primary hover:text-primaryHover transition-colors hover:underline"
+          >
+            View All Orders
+          </Link>
+        </div>
+
+        {recentOrders.length === 0 ? (
+          <div className="text-center py-8 text-textSecondary text-body-sm">
+            No orders found.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-borderCustom text-textSecondary text-body-sm bg-gray-50 select-none">
+                  <th className="py-3 px-4 font-semibold">Order #</th>
+                  <th className="py-3 px-4 font-semibold">Customer</th>
+                  <th className="py-3 px-4 font-semibold">Total</th>
+                  <th className="py-3 px-4 font-semibold">Status</th>
+                  <th className="py-3 px-4 font-semibold">Date</th>
+                  <th className="py-3 px-4 font-semibold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-borderCustom text-body-sm text-textPrimary">
+                {recentOrders.map((order) => {
+                  const orderId = order._id || order.id;
+                  return (
+                    <tr key={orderId} className="hover:bg-gray-50/50 transition-colors">
+                      <td className="py-3.5 px-4 font-bold text-[#1677FF]">{order.orderNumber}</td>
+                      <td className="py-3.5 px-4">
+                        <p className="font-semibold">{order.user?.name || 'Guest User'}</p>
+                        <p className="text-[11px] text-textSecondary">{order.user?.email || 'N/A'}</p>
+                      </td>
+                      <td className="py-3.5 px-4 font-bold">${order.pricing.total.toFixed(2)}</td>
+                      <td className="py-3.5 px-4">
+                        <OrderStatusBadge status={order.orderStatus} />
+                      </td>
+                      <td className="py-3.5 px-4 text-textSecondary">
+                        {new Date(order.createdAt).toLocaleDateString()}
+                      </td>
+                      <td className="py-3.5 px-4 text-center">
+                        <Link
+                          to={`/admin/orders/${orderId}`}
+                          className="text-primary hover:underline font-semibold text-xs"
+                        >
+                          View
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

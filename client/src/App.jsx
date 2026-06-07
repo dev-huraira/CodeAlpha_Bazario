@@ -14,6 +14,10 @@ import ProductDetailPage from './pages/ProductDetailPage';
 import CartPage from './pages/CartPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import CheckoutPage from './pages/CheckoutPage';
+import OrderSuccessPage from './pages/OrderSuccessPage';
+import MyOrdersPage from './pages/MyOrdersPage';
+import OrderDetailPage from './pages/OrderDetailPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 // Admin Pages
@@ -22,6 +26,8 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminProducts from './pages/admin/AdminProducts';
 import AddProduct from './pages/admin/AddProduct';
 import EditProduct from './pages/admin/EditProduct';
+import AdminOrders from './pages/admin/AdminOrders';
+import AdminOrderDetail from './pages/admin/AdminOrderDetail';
 
 function App() {
   return (
@@ -64,6 +70,46 @@ function App() {
                   </Layout>
                 }
               />
+              <Route
+                path="/checkout"
+                element={
+                  <ProtectedRoute>
+                    <Layout>
+                      <CheckoutPage />
+                    </Layout>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/order-success/:orderNumber"
+                element={
+                  <ProtectedRoute>
+                    <Layout>
+                      <OrderSuccessPage />
+                    </Layout>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-orders"
+                element={
+                  <ProtectedRoute>
+                    <Layout>
+                      <MyOrdersPage />
+                    </Layout>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-orders/:id"
+                element={
+                  <ProtectedRoute>
+                    <Layout>
+                      <OrderDetailPage />
+                    </Layout>
+                  </ProtectedRoute>
+                }
+              />
 
               {/* Pages with Navbar only (no Footer) */}
               <Route path="/login" element={<LoginPage />} />
@@ -93,17 +139,8 @@ function App() {
                     </div>
                   }
                 />
-                <Route
-                  path="orders"
-                  element={
-                    <div className="bg-white p-6 rounded-lg shadow-card border border-borderCustom">
-                      <h2 className="text-subtitle font-bold text-textPrimary mb-2">Orders Management</h2>
-                      <p className="text-textSecondary text-body-sm">
-                        Incoming payments, invoice printouts, shipping trackers, and refunds will appear here. (Placeholder)
-                      </p>
-                    </div>
-                  }
-                />
+                <Route path="orders" element={<AdminOrders />} />
+                <Route path="orders/:id" element={<AdminOrderDetail />} />
               </Route>
 
               {/* 404 Route */}

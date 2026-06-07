@@ -43,14 +43,9 @@ const CartPage = () => {
   // Handle checkout
   const handleCheckout = () => {
     if (!user) {
-      alert('Please login to checkout');
-      navigate('/login');
+      navigate('/login', { state: { from: { pathname: '/checkout' } } });
     } else {
-      setCheckoutLoading(true);
-      setTimeout(() => {
-        setCheckoutLoading(false);
-        alert('Proceeding to Checkout! Total amount: $' + total.toFixed(2));
-      }, 1000);
+      navigate('/checkout');
     }
   };
 

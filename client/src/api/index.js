@@ -54,4 +54,46 @@ export const getCurrentUser = async () => {
   return response.data;
 };
 
+// User order functions
+export const placeOrder = async (orderData) => {
+  const response = await api.post('/orders', orderData);
+  return response.data;
+};
+
+export const getMyOrders = async (params) => {
+  const response = await api.get('/orders/my-orders', { params });
+  return response.data;
+};
+
+export const getMyOrderById = async (id) => {
+  const response = await api.get(`/orders/my-orders/${id}`);
+  return response.data;
+};
+
+export const cancelMyOrder = async (id) => {
+  const response = await api.put(`/orders/my-orders/${id}/cancel`);
+  return response.data;
+};
+
+// Admin order functions
+export const getAllOrders = async (params) => {
+  const response = await api.get('/orders', { params });
+  return response.data;
+};
+
+export const getOrderById = async (id) => {
+  const response = await api.get(`/orders/${id}`);
+  return response.data;
+};
+
+export const updateOrderStatus = async (id, data) => {
+  const response = await api.put(`/orders/${id}/status`, data);
+  return response.data;
+};
+
+export const getOrderStats = async () => {
+  const response = await api.get('/orders/stats');
+  return response.data;
+};
+
 export default api;

@@ -8,7 +8,8 @@
     "start": "node index.js",
     "dev": "nodemon index.js",
     "seed": "node data/seedProducts.js",
-    "seed:admin": "node data/seedAdmin.js"
+    "seed:admin": "node data/seedAdmin.js",
+    "seed:orders": "node data/seedOrders.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
