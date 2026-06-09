@@ -41,6 +41,7 @@ import AffiliatePage from './pages/AffiliatePage';
 import SupplierPortalPage from './pages/SupplierPortalPage';
 import BrandRegistryPage from './pages/BrandRegistryPage';
 import SettingsPage from './pages/SettingsPage';
+import DeveloperPage from './pages/DeveloperPage';
 
 // Admin Pages
 import AdminLayout from './pages/admin/AdminLayout';
@@ -279,6 +280,14 @@ function App() {
                 element={
                   <Layout>
                     <SettingsPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/developer"
+                element={
+                  <Layout>
+                    <DeveloperPage />
                   </Layout>
                 }
               />
