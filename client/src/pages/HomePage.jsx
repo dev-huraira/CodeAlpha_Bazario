@@ -112,25 +112,25 @@ const HomePage = () => {
 
   // --- DUMMY DATA FOR GRIDS (Sections 3 & 4) ---
   const homeOutdoorProducts = [
-    { name: "Soft chairs", price: "From USD 19", image: "https://via.placeholder.com/60/FFF8E8/1A1A1A?text=Chair" },
-    { name: "Sofa & chair", price: "From USD 29", image: "https://via.placeholder.com/60/FFF8E8/1A1A1A?text=Sofa" },
-    { name: "Kitchen dishes", price: "From USD 10", image: "https://via.placeholder.com/60/FFF8E8/1A1A1A?text=Dishes" },
-    { name: "Smart watches", price: "From USD 19", image: "https://via.placeholder.com/60/E8F0FF/1A1A1A?text=Watch" },
-    { name: "Kitchen mixer", price: "From USD 39", image: "https://via.placeholder.com/60/F5F5F5/1A1A1A?text=Mixer" },
-    { name: "Blenders", price: "From USD 25", image: "https://via.placeholder.com/60/F5F5F5/1A1A1A?text=Blender" },
-    { name: "Home appliance", price: "From USD 49", image: "https://via.placeholder.com/60/F5F5F5/1A1A1A?text=Appliance" },
-    { name: "Coffee maker", price: "From USD 89", image: "https://via.placeholder.com/60/F5F5F5/1A1A1A?text=Coffee" }
+    { name: "Soft chairs", price: "From USD 19", image: "https://images.unsplash.com/photo-1560184897-ad57012c0981?w=200&q=80" },
+    { name: "Sofa & chair", price: "From USD 29", image: "https://images.unsplash.com/photo-1658946376017-63df61eec797?w=200&q=80" },
+    { name: "Kitchen dishes", price: "From USD 10", image: "https://images.unsplash.com/photo-1514852451047-f8e1d1cd9b64?w=200&q=80" },
+    { name: "Smart bulb", price: "From USD 15", image: "https://images.unsplash.com/photo-1590845947698-8924d7409b56?w=200&q=80" },
+    { name: "Kitchen mixer", price: "From USD 39", image: "https://images.unsplash.com/photo-1693875161668-5c4ae0f2bf20?w=200&q=80" },
+    { name: "Blenders", price: "From USD 25", image: "https://images.unsplash.com/photo-1585237672814-8f85a8118bf6?w=200&q=80" },
+    { name: "Home appliance", price: "From USD 49", image: "https://images.unsplash.com/photo-1632923565835-6582b54f2105?w=200&q=80" },
+    { name: "Coffee maker", price: "From USD 89", image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=200&q=80" }
   ];
 
   const electronicsProducts = [
-    { name: "Smart watches", price: "From USD 19", image: "https://via.placeholder.com/60/E8F0FF/1A1A1A?text=Watch" },
-    { name: "Cameras", price: "From USD 89", image: "https://via.placeholder.com/60/FFF0E8/1A1A1A?text=Camera" },
-    { name: "Headphones", price: "From USD 10", image: "https://via.placeholder.com/60/E8F5F0/1A1A1A?text=Headset" },
-    { name: "Smart watches", price: "From USD 19", image: "https://via.placeholder.com/60/E8F0FF/1A1A1A?text=Watch2" },
-    { name: "Gaming set", price: "From USD 49", image: "https://via.placeholder.com/60/E8EEFF/1A1A1A?text=Gaming" },
-    { name: "Laptops & PC", price: "From USD 299", image: "https://via.placeholder.com/60/E8F0FF/1A1A1A?text=PC" },
-    { name: "Smartphones", price: "From USD 149", image: "https://via.placeholder.com/60/E8EEFF/1A1A1A?text=Phone" },
-    { name: "Electric kettle", price: "From USD 19", image: "https://via.placeholder.com/60/F5F5F5/1A1A1A?text=Kettle" }
+    { name: "Smart watches", price: "From USD 19", image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=200&q=80" },
+    { name: "Cameras", price: "From USD 89", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200&q=80" },
+    { name: "Headphones", price: "From USD 10", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" },
+    { name: "Wireless Mouse", price: "From USD 19", image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=200&q=80" },
+    { name: "Gaming set", price: "From USD 49", image: "https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=200&q=80" },
+    { name: "Laptops & PC", price: "From USD 299", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200&q=80" },
+    { name: "Smartphones", price: "From USD 149", image: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=200&q=80" },
+    { name: "Office Keyboard", price: "From USD 19", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=200&q=80" }
   ];
 
   // --- DUMMY DATA FOR SERVICES (Section 7) ---
@@ -138,22 +138,22 @@ const HomePage = () => {
     {
       title: "Source from Industry Hubs",
       icon: "🔍",
-      image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=300&q=80"
+      image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=400&q=80"
     },
     {
       title: "Customize Your Products",
       icon: "📋",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=300&q=80"
+      image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=400&q=80"
     },
     {
       title: "Fast, reliable shipping by ocean or air",
       icon: "✈️",
-      image: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=300&q=80"
+      image: "https://images.unsplash.com/photo-1766699623043-4a8d729fa645?w=400&q=80"
     },
     {
       title: "Product monitoring and inspection",
       icon: "🌐",
-      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=300&q=80"
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80"
     }
   ];
 
@@ -166,10 +166,14 @@ const HomePage = () => {
     { flag: "🇮🇹", country: "Italy", domain: "shopname.it" },
     { flag: "🇩🇰", country: "Denmark", domain: "shopname.dk" },
     { flag: "🇫🇷", country: "France", domain: "shopname.fr" },
-    { flag: "🇦🇪", country: "Arabic Emirates", domain: "shopname.ae" },
     { flag: "🇨🇳", country: "China", domain: "shopname.cn" },
-    { flag: "🇬🇧", country: "Great Britain", domain: "shopname.co.uk" }
+    { flag: "🇬🇧", country: "Great Britain", domain: "shopname.co.uk" },
+    { flag: "🇵🇰", country: "Pakistan", domain: "shopname.pk" }
   ];
+
+  const displayRecommended = recommendedProducts.filter(
+    (prod) => !dealsProducts.some((deal) => deal.id === prod.id)
+  );
 
   return (
     <div className="bg-[#F5F5F5] w-full pb-12 overflow-x-hidden">
@@ -227,9 +231,14 @@ const HomePage = () => {
               {/* Product Mockup Image overlay */}
               <div className="absolute right-2 bottom-0 w-[140px] sm:w-[220px] md:w-[260px] h-[130px] sm:h-[180px] md:h-[220px] flex items-end justify-center pointer-events-none select-none">
                 <img 
-                  src="https://via.placeholder.com/300x240/C8EDE5/1A1A1A?text=Devices+Mockup" 
+                  src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&q=80" 
                   alt="Products Collage"
-                  className="object-contain max-h-full opacity-90"
+                  className="object-contain max-h-full opacity-90 opacity-0 transition-opacity duration-300"
+                  onLoad={(e) => e.target.classList.remove('opacity-0')}
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                  }}
                 />
               </div>
             </div>
@@ -318,7 +327,16 @@ const HomePage = () => {
                     className="flex-1 min-w-[140px] md:min-w-0 bg-white p-4 flex flex-col items-center justify-between text-center cursor-pointer hover:bg-gray-50 transition-colors flex-shrink-0"
                   >
                     <div className="w-[80px] h-[80px] flex items-center justify-center bg-gray-50 rounded-md p-1.5 select-none">
-                      <img src={p.image} alt={p.name} className="max-h-full max-w-full object-contain" />
+                      <img 
+                        src={p.image} 
+                        alt={p.name} 
+                        className="max-h-full max-w-full object-contain opacity-0 transition-opacity duration-300" 
+                        onLoad={(e) => e.target.classList.remove('opacity-0')}
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                        }}
+                      />
                     </div>
                     <div className="flex flex-col items-center mt-2 w-full">
                       <h4 className="text-[13px] text-textSecondary font-normal truncate max-w-[110px]">{p.name}</h4>
@@ -352,7 +370,16 @@ const HomePage = () => {
             
             {/* Visual background placeholder/thumbnail inside banner */}
             <div className="absolute right-2 bottom-2 w-24 h-24 opacity-80 pointer-events-none hidden md:block">
-              <img src="https://via.placeholder.com/100/FA8C16/FFFFFF?text=Home" alt="Home thumb" className="object-contain" />
+              <img 
+                src="https://images.unsplash.com/photo-1493663284031-b7e3aaa4d159?w=200&q=80" 
+                alt="Home thumb" 
+                className="object-contain opacity-0 transition-opacity duration-300" 
+                onLoad={(e) => e.target.classList.remove('opacity-0')}
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                }}
+              />
             </div>
           </div>
 
@@ -369,7 +396,16 @@ const HomePage = () => {
                   <span className="text-[12px] text-textMuted font-medium">{p.price}</span>
                 </div>
                 <div className="w-[60px] h-[60px] flex items-center justify-center shrink-0 p-1">
-                  <img src={p.image} alt={p.name} className="max-h-full max-w-full object-contain" />
+                  <img 
+                    src={p.image} 
+                    alt={p.name} 
+                    className="max-h-full max-w-full object-contain opacity-0 transition-opacity duration-300" 
+                    onLoad={(e) => e.target.classList.remove('opacity-0')}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                    }}
+                  />
                 </div>
               </div>
             ))}
@@ -396,7 +432,16 @@ const HomePage = () => {
             
             {/* Visual background placeholder/thumbnail inside banner */}
             <div className="absolute right-2 bottom-2 w-24 h-24 opacity-80 pointer-events-none hidden md:block">
-              <img src="https://via.placeholder.com/100/00A2AE/FFFFFF?text=Electronics" alt="Electronics thumb" className="object-contain" />
+              <img 
+                src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=200&q=80" 
+                alt="Electronics thumb" 
+                className="object-contain opacity-0 transition-opacity duration-300" 
+                onLoad={(e) => e.target.classList.remove('opacity-0')}
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                }}
+              />
             </div>
           </div>
 
@@ -413,7 +458,16 @@ const HomePage = () => {
                   <span className="text-[12px] text-textMuted font-medium">{p.price}</span>
                 </div>
                 <div className="w-[60px] h-[60px] flex items-center justify-center shrink-0 p-1">
-                  <img src={p.image} alt={p.name} className="max-h-full max-w-full object-contain" />
+                  <img 
+                    src={p.image} 
+                    alt={p.name} 
+                    className="max-h-full max-w-full object-contain opacity-0 transition-opacity duration-300" 
+                    onLoad={(e) => e.target.classList.remove('opacity-0')}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                    }}
+                  />
                 </div>
               </div>
             ))}
@@ -522,10 +576,10 @@ const HomePage = () => {
             <div className="col-span-full">
               <ErrorMessage message={errorRecommended} onRetry={refetchRecommended} />
             </div>
-          ) : recommendedProducts.length === 0 ? (
+          ) : displayRecommended.length === 0 ? (
             <div className="col-span-full text-center py-10 text-textSecondary">No recommendations found</div>
           ) : (
-            recommendedProducts.map((prod) => (
+            displayRecommended.map((prod) => (
               <ProductCard key={prod.id} product={prod} />
             ))
           )}
@@ -551,7 +605,12 @@ const HomePage = () => {
                   src={service.image} 
                   alt={service.title} 
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 opacity-0" 
+                  onLoad={(e) => e.target.classList.remove('opacity-0')}
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                  }}
                 />
               </div>
 

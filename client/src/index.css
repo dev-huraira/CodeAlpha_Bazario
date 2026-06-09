@@ -51,3 +51,14 @@
   transition: all 0.2s ease;
 }
 
+img {
+  image-rendering: -webkit-optimize-contrast;
+}
+.img-fade {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.img-fade.loaded {
+  opacity: 1;
+}
+

@@ -23,22 +23,19 @@ const ProductDetailPage = () => {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
 
-  // Generate 6 variation thumbnails for premium visual display
+  // Generate variation thumbnails from product images array or fallback
   const thumbnails = useMemo(() => {
     if (!product) return [];
-    const baseImage = product.image;
-    if (baseImage.includes('placeholder.com')) {
-      const colors = ['E8F5F0', 'FFF0E8', 'E8EEFF', 'E8FFE8', 'FFF8E8', 'F5F5F5'];
-      const text = encodeURIComponent(product.name.split(' ')[0] || 'Product');
-      return colors.map((col, idx) => `https://via.placeholder.com/300/${col}/1A1A1A?text=${text}+${idx + 1}`);
+    if (product.images && product.images.length > 0) {
+      return product.images;
     }
-    return Array(6).fill(baseImage);
+    return [product.image];
   }, [product]);
 
   // Set default main image when product changes
   useEffect(() => {
     if (product) {
-      setSelectedImage(product.image);
+      setSelectedImage(product.images?.[0] || product.image);
       setQuantity(1);
     }
   }, [product]);
@@ -214,7 +211,7 @@ const ProductDetailPage = () => {
         <div className="lg:col-span-5 flex flex-col gap-4">
           <div className="relative">
             {/* In Stock Badge */}
-            <span className="absolute top-3 left-3 bg-[#E8FFE8] text-[#52C41A] border border-[#52C41A]/30 text-body-sm font-semibold px-2.5 py-1 rounded flex items-center gap-1 shadow-sm select-none">
+            <span className="absolute top-3 left-3 bg-[#E8FFE8] text-[#52C41A] border border-[#52C41A]/30 text-body-sm font-semibold px-2.5 py-1 rounded flex items-center gap-1 shadow-sm select-none z-10">
               <span>In stock</span>
               <span>✓</span>
             </span>
@@ -222,30 +219,48 @@ const ProductDetailPage = () => {
             {/* Main Product Image */}
             <div 
               onClick={() => setIsLightboxOpen(true)}
-              className="w-full aspect-square border border-borderCustom rounded-lg bg-white flex items-center justify-center p-6 overflow-hidden select-none shadow-sm cursor-zoom-in"
+              className="w-full aspect-square border border-borderCustom rounded-lg bg-gray-50 flex items-center justify-center p-6 overflow-hidden select-none shadow-sm cursor-zoom-in"
             >
               <img
-                src={selectedImage || product.image}
+                src={selectedImage || product.images?.[0] || product.image}
                 alt={product.name}
-                className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-150"
+                loading="lazy"
+                className="max-h-full max-w-full object-contain transition-all duration-300 hover:scale-150 opacity-0"
+                onLoad={(e) => e.target.classList.remove('opacity-0')}
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                }}
               />
             </div>
           </div>
 
           {/* Thumbnail Row */}
-          <div className="grid grid-cols-6 gap-2 select-none">
-            {thumbnails.map((thumb, idx) => (
-              <button
-                key={idx}
-                onClick={() => setSelectedImage(thumb)}
-                className={`aspect-square border rounded-md overflow-hidden bg-white p-1 hover:border-primary transition-all flex items-center justify-center ${
-                  selectedImage === thumb ? 'border-primary ring-2 ring-primary/10 shadow-sm' : 'border-borderCustom'
-                }`}
-              >
-                <img src={thumb} alt={`variant-${idx}`} className="max-h-full max-w-full object-contain" />
-              </button>
-            ))}
-          </div>
+          {thumbnails.length > 1 && (
+            <div className="grid grid-cols-6 gap-2 select-none">
+              {thumbnails.map((thumb, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setSelectedImage(thumb)}
+                  className={`aspect-square border rounded-md overflow-hidden bg-gray-50 p-1 hover:border-primary transition-all flex items-center justify-center ${
+                    selectedImage === thumb ? 'border-primary ring-2 ring-primary/10 shadow-sm' : 'border-borderCustom'
+                  }`}
+                >
+                  <img 
+                    src={thumb} 
+                    alt={`variant-${idx}`} 
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain opacity-0 transition-opacity duration-300"
+                    onLoad={(e) => e.target.classList.remove('opacity-0')}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                    }}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Right Column (60% width / 7 cols) */}
@@ -500,7 +515,7 @@ const ProductDetailPage = () => {
                     ].map((rev, idx) => (
                       <div key={idx} className={`pt-4 ${idx === 0 ? 'pt-0' : ''}`}>
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
+                           <div className="flex items-center gap-2">
                             <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-body-sm uppercase">
                               {rev.name.charAt(0)}
                             </div>
@@ -642,8 +657,18 @@ const ProductDetailPage = () => {
                   onClick={() => navigate(`/products/${item.id}`)}
                   className="group flex gap-2.5 items-center cursor-pointer select-none"
                 >
-                  <div className="w-10 h-10 bg-[#F7F7F7] border border-borderCustom rounded flex items-center justify-center p-1 flex-shrink-0">
-                    <img src={item.image} alt={item.name} className="max-h-full max-w-full object-contain" />
+                  <div className="w-10 h-10 bg-gray-50 border border-borderCustom rounded flex items-center justify-center p-1 flex-shrink-0">
+                    <img 
+                      src={item.image} 
+                      alt={item.name} 
+                      loading="lazy"
+                      className="max-h-full max-w-full object-contain opacity-0 transition-opacity duration-300"
+                      onLoad={(e) => e.target.classList.remove('opacity-0')}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                      }}
+                    />
                   </div>
                   <div className="min-w-0">
                     <h5 className="text-[12px] text-textSecondary group-hover:text-primary transition-colors leading-tight line-clamp-2">
@@ -717,8 +742,18 @@ const ProductDetailPage = () => {
                   </button>
 
                   <div>
-                    <div className="w-full aspect-square bg-[#F7F7F7] rounded flex items-center justify-center p-1.5 mb-2 overflow-hidden">
-                      <img src={item.image} alt={item.name} className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform" />
+                    <div className="w-full aspect-square bg-gray-50 rounded flex items-center justify-center p-1.5 mb-2 overflow-hidden">
+                      <img 
+                        src={item.image} 
+                        alt={item.name} 
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain group-hover:scale-105 transition-all duration-300 opacity-0" 
+                        onLoad={(e) => e.target.classList.remove('opacity-0')}
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                        }}
+                      />
                     </div>
                     <h4 className="text-[12px] text-textSecondary leading-snug line-clamp-2 h-[34px] overflow-hidden group-hover:text-primary transition-colors">
                       {item.name}
@@ -765,9 +800,15 @@ const ProductDetailPage = () => {
           />
           {/* Lightbox Image */}
           <img
-            src={selectedImage || product.image}
+            src={selectedImage || product.images?.[0] || product.image}
             alt={product.name}
-            className="max-h-[90vh] max-w-[90vw] object-contain z-10 animate-scaleIn rounded select-none"
+            loading="lazy"
+            className="max-h-[90vh] max-w-[90vw] object-contain z-10 animate-scaleIn rounded select-none opacity-0 transition-opacity duration-300"
+            onLoad={(e) => e.target.classList.remove('opacity-0')}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+            }}
           />
         </div>
       )}

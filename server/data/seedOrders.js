@@ -84,7 +84,7 @@ const seedOrders = async () => {
         orderItems.push({
           product: prod._id,
           name: prod.name,
-          image: prod.images[0] || 'https://via.placeholder.com/64?text=Product',
+          image: prod.images[0] || 'https://images.unsplash.com/photo-1560393464-5c69a73c5770?w=400&q=80',
           price: prod.price,
           originalPrice: prod.originalPrice || prod.price,
           quantity: qty,

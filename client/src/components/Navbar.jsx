@@ -115,10 +115,12 @@ const Navbar = () => {
           <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between gap-6">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-primary">
-                <path fillRule="evenodd" d="M7.5 6v.75H5.513c-.96 0-1.764.724-1.865 1.679l-1.263 12A1.875 1.875 0 004.25 22.5h15.5a1.875 1.875 0 001.865-2.071l-1.263-12a1.875 1.875 0 00-1.865-1.679H16.5V6a4.5 4.5 0 10-9 0zM12 3a3 3 0 00-3 3v.75h6V6a3 3 0 00-3-3zm-3 8.25a.75.75 0 100-1.5.75.75 0 000 1.5zm6 0a.75.75 0 100-1.5.75.75 0 000 1.5z" clipRule="evenodd" />
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="#1677FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <line x1="3" y1="6" x2="21" y2="6" stroke="#1677FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M16 10a4 4 0 01-8 0" stroke="#1677FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              <span className="text-page font-bold text-primary tracking-tight" style={{ fontSize: '24px' }}>Bazario</span>
+              <span className="text-page font-bold text-[#1677FF] tracking-tight" style={{ fontSize: '24px' }}>Bazario</span>
             </Link>
 
             {/* Search Bar Group */}
@@ -215,7 +217,7 @@ const Navbar = () => {
               )}
 
               {/* Message */}
-              <Link to="/products" className="flex flex-col items-center group text-textSecondary hover:text-primary transition-all">
+              <Link to="/messages" className="flex flex-col items-center group text-textSecondary hover:text-primary transition-all">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-6 h-6 group-hover:scale-105 transition-transform">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
                 </svg>
@@ -281,10 +283,10 @@ const Navbar = () => {
 
             {/* Center: Main Nav Links */}
             <nav className="flex items-center gap-6 text-body font-medium text-textPrimary">
-              <Link to="/products" className="hover:text-primary transition-colors">Hot offers</Link>
-              <Link to="/products" className="hover:text-primary transition-colors">Gift boxes</Link>
-              <Link to="/products" className="hover:text-primary transition-colors">Projects</Link>
-              <Link to="/products" className="hover:text-primary transition-colors">Menu item</Link>
+              <Link to="/hot-offers" className="hover:text-primary transition-colors">Hot offers</Link>
+              <Link to="/gift-boxes" className="hover:text-primary transition-colors">Gift boxes</Link>
+              <Link to="/projects" className="hover:text-primary transition-colors">Projects</Link>
+              <Link to="/services" className="hover:text-primary transition-colors">Services</Link>
               
               {/* Help Dropdown */}
               <div className="relative" ref={helpDropdownRef}>
@@ -297,9 +299,9 @@ const Navbar = () => {
                 </button>
                 {activeHelpDropdown && (
                   <div className="absolute right-0 mt-2 bg-white border border-borderCustom shadow-md rounded-md py-1.5 w-[140px] z-50 text-left font-normal">
-                    <Link to="/products" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary">FAQ</Link>
-                    <Link to="/products" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary">Shipping</Link>
-                    <Link to="/products" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary">Refunds</Link>
+                    <Link to="/faq" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary">FAQ</Link>
+                    <Link to="/shipping" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary">Shipping</Link>
+                    <Link to="/refunds" className="block px-4 py-1.5 text-body text-textSecondary hover:bg-gray-50 hover:text-primary">Refunds</Link>
                   </div>
                 )}
               </div>
@@ -408,7 +410,7 @@ const Navbar = () => {
                 <Link to="/" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
                   <span>Home</span>
                 </Link>
-                <Link to="/products" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
+                <Link to="/hot-offers" className="flex items-center gap-3 px-4 py-2.5 text-body font-medium text-textPrimary hover:bg-gray-50 hover:text-primary">
                   <span>Hot offers</span>
                 </Link>
                 {user && (
@@ -472,10 +474,10 @@ const Navbar = () => {
                 <button className="flex items-center gap-3 px-4 py-2.5 text-body text-textSecondary hover:bg-gray-50">
                   <span>Ship to: Germany 🇩🇪</span>
                 </button>
-                <Link to="/products" className="flex items-center gap-3 px-4 py-2.5 text-body text-textSecondary hover:bg-gray-50">
+                <Link to="/contact" className="flex items-center gap-3 px-4 py-2.5 text-body text-textSecondary hover:bg-gray-50">
                   <span>Contact us</span>
                 </Link>
-                <Link to="/products" className="flex items-center gap-3 px-4 py-2.5 text-body text-textSecondary hover:bg-gray-50">
+                <Link to="/help-center" className="flex items-center gap-3 px-4 py-2.5 text-body text-textSecondary hover:bg-gray-50">
                   <span>Help Center</span>
                 </Link>
               </nav>

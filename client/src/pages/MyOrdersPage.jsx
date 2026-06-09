@@ -234,9 +234,15 @@ const MyOrdersPage = () => {
                   {order.items.slice(0, 3).map((item, index) => (
                     <img
                       key={index}
-                      src={item.image || 'https://via.placeholder.com/48?text=Product'}
+                      src={item.image || 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80'}
                       alt={item.name}
-                      className="w-12 h-12 object-cover border border-borderCustom rounded bg-gray-50"
+                      loading="lazy"
+                      className="w-12 h-12 object-cover border border-borderCustom rounded bg-gray-50 opacity-0 transition-opacity duration-300"
+                      onLoad={(e) => e.target.classList.remove('opacity-0')}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                      }}
                     />
                   ))}
                   {order.items.length > 3 && (

@@ -1,0 +1,1049 @@
+[
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fb5"
+    },
+    "orderNumber": "BAZ-1780843938-6097",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6812"
+        },
+        "name": "Apple Watch Series 9 GPS 45mm",
+        "image": "https://via.placeholder.com/300/E8F0FF/1A1A1A?text=AppleWatch",
+        "price": 10.3,
+        "originalPrice": 19.99,
+        "quantity": 2,
+        "category": "Electronics",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fb6"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d680e"
+        },
+        "name": "T-shirts with multiple colors, for men",
+        "image": "https://via.placeholder.com/300/E8F5F0/1A1A1A?text=TShirt",
+        "price": 10.3,
+        "originalPrice": 19.99,
+        "quantity": 2,
+        "category": "Fashion",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fb7"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6813"
+        },
+        "name": "Headset for gaming with mic",
+        "image": "https://via.placeholder.com/300/E8EEFF/1A1A1A?text=Headset",
+        "price": 8.99,
+        "originalPrice": 24.99,
+        "quantity": 1,
+        "category": "Electronics",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fb8"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Ahmed Khan",
+      "phone": "0312-3456789",
+      "addressLine1": "House 45, Block B",
+      "city": "Karachi",
+      "state": "Sindh",
+      "zipCode": "74200",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "cod",
+    "paymentStatus": "paid",
+    "orderStatus": "pending",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.522Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fb9"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 50.190000000000005,
+      "shipping": 0,
+      "tax": 0.5,
+      "discount": 0,
+      "couponCode": "",
+      "total": 50.69
+    },
+    "notes": "Please deliver in the afternoon.",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T14:52:18.522Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.580Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fba"
+    },
+    "orderNumber": "BAZ-1780843928-7611",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6814"
+        },
+        "name": "Blue wallet for men leather metarfial",
+        "image": "https://via.placeholder.com/300/E8F5FF/1A1A1A?text=BlueWallet",
+        "price": 10.3,
+        "originalPrice": 29.99,
+        "quantity": 2,
+        "category": "Fashion",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fbb"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d680e"
+        },
+        "name": "T-shirts with multiple colors, for men",
+        "image": "https://via.placeholder.com/300/E8F5F0/1A1A1A?text=TShirt",
+        "price": 10.3,
+        "originalPrice": 19.99,
+        "quantity": 1,
+        "category": "Fashion",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fbc"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Fatima Ali",
+      "phone": "0333-1234567",
+      "addressLine1": "Flat 12-A, Silver Heights, Gulberg",
+      "city": "Lahore",
+      "state": "Punjab",
+      "zipCode": "54000",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "card",
+    "paymentStatus": "pending",
+    "orderStatus": "pending",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.523Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fbd"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 30.900000000000002,
+      "shipping": 15,
+      "tax": 0.31,
+      "discount": 0,
+      "couponCode": "",
+      "total": 46.21
+    },
+    "notes": "",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T12:52:18.523Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.582Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fbe"
+    },
+    "orderNumber": "BAZ-1780843918-9520",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6814"
+        },
+        "name": "Blue wallet for men leather metarfial",
+        "image": "https://via.placeholder.com/300/E8F5FF/1A1A1A?text=BlueWallet",
+        "price": 10.3,
+        "originalPrice": 29.99,
+        "quantity": 1,
+        "category": "Fashion",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fbf"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d680d"
+        },
+        "name": "MacBook Pro 16 inch M2",
+        "image": "https://via.placeholder.com/300/E8F0FF/1A1A1A?text=MacBook",
+        "price": 998,
+        "originalPrice": 1128,
+        "quantity": 1,
+        "category": "Computers",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc0"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6813"
+        },
+        "name": "Headset for gaming with mic",
+        "image": "https://via.placeholder.com/300/E8EEFF/1A1A1A?text=Headset",
+        "price": 8.99,
+        "originalPrice": 24.99,
+        "quantity": 2,
+        "category": "Electronics",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc1"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Zainab Bibi",
+      "phone": "0321-9876543",
+      "addressLine1": "Street 5, Sector F-11/1",
+      "city": "Islamabad",
+      "state": "ICT",
+      "zipCode": "44000",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "orderStatus": "confirmed",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.523Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc2"
+        }
+      },
+      {
+        "status": "confirmed",
+        "timestamp": {
+          "$date": "2026-06-07T11:52:18.523Z"
+        },
+        "note": "Order details and payment method verified",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc3"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 1026.28,
+      "shipping": 0,
+      "tax": 10.26,
+      "discount": 10,
+      "couponCode": "BAZARIO10",
+      "total": 1026.54
+    },
+    "notes": "",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T10:52:18.523Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.583Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fc4"
+    },
+    "orderNumber": "BAZ-1780843908-5321",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6808"
+        },
+        "name": "Sony WH-1000XM5 Headphones",
+        "image": "https://via.placeholder.com/300/E8F5F0/1A1A1A?text=Headphones",
+        "price": 57.7,
+        "originalPrice": 128,
+        "quantity": 1,
+        "category": "Electronics",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc5"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6812"
+        },
+        "name": "Apple Watch Series 9 GPS 45mm",
+        "image": "https://via.placeholder.com/300/E8F0FF/1A1A1A?text=AppleWatch",
+        "price": 10.3,
+        "originalPrice": 19.99,
+        "quantity": 2,
+        "category": "Electronics",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc6"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6810"
+        },
+        "name": "Solid Backpack blue jeans large size",
+        "image": "https://via.placeholder.com/300/FFF0E8/1A1A1A?text=Backpack",
+        "price": 10.3,
+        "originalPrice": 34,
+        "quantity": 2,
+        "category": "Fashion",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc7"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Muhammad Bilal",
+      "phone": "0300-8765432",
+      "addressLine1": "P-102, Montgomery Road",
+      "city": "Faisalabad",
+      "state": "Punjab",
+      "zipCode": "38000",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "card",
+    "paymentStatus": "paid",
+    "orderStatus": "confirmed",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.523Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc8"
+        }
+      },
+      {
+        "status": "confirmed",
+        "timestamp": {
+          "$date": "2026-06-07T11:52:18.523Z"
+        },
+        "note": "Order details and payment method verified",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fc9"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 98.9,
+      "shipping": 0,
+      "tax": 0.99,
+      "discount": 0,
+      "couponCode": "",
+      "total": 99.89
+    },
+    "notes": "Please deliver in the afternoon.",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T08:52:18.523Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.583Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fca"
+    },
+    "orderNumber": "BAZ-1780843898-4941",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6816"
+        },
+        "name": "Water boiler black for kitchen 1200W",
+        "image": "https://via.placeholder.com/300/F5F5F5/1A1A1A?text=Boiler",
+        "price": 80.95,
+        "originalPrice": 120,
+        "quantity": 2,
+        "category": "Home",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fcb"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6808"
+        },
+        "name": "Sony WH-1000XM5 Headphones",
+        "image": "https://via.placeholder.com/300/E8F5F0/1A1A1A?text=Headphones",
+        "price": 57.7,
+        "originalPrice": 128,
+        "quantity": 1,
+        "category": "Electronics",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fcc"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Aisha Rehman",
+      "phone": "0345-5556666",
+      "addressLine1": "House 234, Lane 4, Peshawar Cantt",
+      "city": "Peshawar",
+      "state": "KPK",
+      "zipCode": "25000",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "orderStatus": "processing",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.523Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fcd"
+        }
+      },
+      {
+        "status": "confirmed",
+        "timestamp": {
+          "$date": "2026-06-07T11:52:18.523Z"
+        },
+        "note": "Order details and payment method verified",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fce"
+        }
+      },
+      {
+        "status": "processing",
+        "timestamp": {
+          "$date": "2026-06-07T12:52:18.523Z"
+        },
+        "note": "Packaging items and preparing documentation",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fcf"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 219.60000000000002,
+      "shipping": 0,
+      "tax": 2.2,
+      "discount": 10,
+      "couponCode": "BAZARIO10",
+      "total": 211.8
+    },
+    "notes": "",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T06:52:18.523Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.583Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fd0"
+    },
+    "orderNumber": "BAZ-1780843888-9280",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6816"
+        },
+        "name": "Water boiler black for kitchen 1200W",
+        "image": "https://via.placeholder.com/300/F5F5F5/1A1A1A?text=Boiler",
+        "price": 80.95,
+        "originalPrice": 120,
+        "quantity": 2,
+        "category": "Home",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fd1"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Ahmed Khan",
+      "phone": "0312-3456789",
+      "addressLine1": "House 45, Block B",
+      "city": "Karachi",
+      "state": "Sindh",
+      "zipCode": "74200",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "card",
+    "paymentStatus": "pending",
+    "orderStatus": "processing",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.523Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fd2"
+        }
+      },
+      {
+        "status": "confirmed",
+        "timestamp": {
+          "$date": "2026-06-07T11:52:18.523Z"
+        },
+        "note": "Order details and payment method verified",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fd3"
+        }
+      },
+      {
+        "status": "processing",
+        "timestamp": {
+          "$date": "2026-06-07T12:52:18.523Z"
+        },
+        "note": "Packaging items and preparing documentation",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fd4"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 161.9,
+      "shipping": 0,
+      "tax": 1.62,
+      "discount": 10,
+      "couponCode": "BAZARIO10",
+      "total": 153.52
+    },
+    "notes": "",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T04:52:18.523Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.583Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fd5"
+    },
+    "orderNumber": "BAZ-1780843878-2424",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6811"
+        },
+        "name": "Leather wallet for men travel",
+        "image": "https://via.placeholder.com/300/F5F5F5/1A1A1A?text=Wallet",
+        "price": 34,
+        "originalPrice": 65,
+        "quantity": 1,
+        "category": "Fashion",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fd6"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6816"
+        },
+        "name": "Water boiler black for kitchen 1200W",
+        "image": "https://via.placeholder.com/300/F5F5F5/1A1A1A?text=Boiler",
+        "price": 80.95,
+        "originalPrice": 120,
+        "quantity": 1,
+        "category": "Home",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fd7"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Fatima Ali",
+      "phone": "0333-1234567",
+      "addressLine1": "Flat 12-A, Silver Heights, Gulberg",
+      "city": "Lahore",
+      "state": "Punjab",
+      "zipCode": "54000",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "cod",
+    "paymentStatus": "paid",
+    "orderStatus": "shipped",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.523Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fd8"
+        }
+      },
+      {
+        "status": "confirmed",
+        "timestamp": {
+          "$date": "2026-06-07T11:52:18.523Z"
+        },
+        "note": "Order details and payment method verified",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fd9"
+        }
+      },
+      {
+        "status": "processing",
+        "timestamp": {
+          "$date": "2026-06-07T12:52:18.523Z"
+        },
+        "note": "Packaging items and preparing documentation",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fda"
+        }
+      },
+      {
+        "status": "shipped",
+        "timestamp": {
+          "$date": "2026-06-07T13:52:18.523Z"
+        },
+        "note": "Shipped via leopards courier. Tracking: LEP-182736154",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fdb"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 114.95,
+      "shipping": 0,
+      "tax": 1.15,
+      "discount": 10,
+      "couponCode": "BAZARIO10",
+      "total": 106.1
+    },
+    "notes": "Please deliver in the afternoon.",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T02:52:18.523Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.584Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fdc"
+    },
+    "orderNumber": "BAZ-1780843868-1980",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6813"
+        },
+        "name": "Headset for gaming with mic",
+        "image": "https://via.placeholder.com/300/E8EEFF/1A1A1A?text=Headset",
+        "price": 8.99,
+        "originalPrice": 24.99,
+        "quantity": 2,
+        "category": "Electronics",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fdd"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Zainab Bibi",
+      "phone": "0321-9876543",
+      "addressLine1": "Street 5, Sector F-11/1",
+      "city": "Islamabad",
+      "state": "ICT",
+      "zipCode": "44000",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "card",
+    "paymentStatus": "paid",
+    "orderStatus": "delivered",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.524Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fde"
+        }
+      },
+      {
+        "status": "confirmed",
+        "timestamp": {
+          "$date": "2026-06-07T11:52:18.524Z"
+        },
+        "note": "Order details and payment method verified",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fdf"
+        }
+      },
+      {
+        "status": "processing",
+        "timestamp": {
+          "$date": "2026-06-07T12:52:18.524Z"
+        },
+        "note": "Packaging items and preparing documentation",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe0"
+        }
+      },
+      {
+        "status": "shipped",
+        "timestamp": {
+          "$date": "2026-06-07T13:52:18.524Z"
+        },
+        "note": "Shipped via leopards courier. Tracking: LEP-182736154",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe1"
+        }
+      },
+      {
+        "status": "delivered",
+        "timestamp": {
+          "$date": "2026-06-07T14:52:18.524Z"
+        },
+        "note": "Package handed over and cash received",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe2"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 17.98,
+      "shipping": 15,
+      "tax": 0.18,
+      "discount": 0,
+      "couponCode": "",
+      "total": 33.16
+    },
+    "notes": "",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T00:52:18.524Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.584Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3fe3"
+    },
+    "orderNumber": "BAZ-1780843858-5395",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d680c"
+        },
+        "name": "Xiaomi Redmi 8 Original",
+        "image": "https://via.placeholder.com/300/FFF8E8/1A1A1A?text=Redmi",
+        "price": 57.7,
+        "originalPrice": 99.5,
+        "quantity": 2,
+        "category": "Smartphones",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe4"
+        }
+      },
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6810"
+        },
+        "name": "Solid Backpack blue jeans large size",
+        "image": "https://via.placeholder.com/300/FFF0E8/1A1A1A?text=Backpack",
+        "price": 10.3,
+        "originalPrice": 34,
+        "quantity": 2,
+        "category": "Fashion",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe5"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Muhammad Bilal",
+      "phone": "0300-8765432",
+      "addressLine1": "P-102, Montgomery Road",
+      "city": "Faisalabad",
+      "state": "Punjab",
+      "zipCode": "38000",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "cod",
+    "paymentStatus": "paid",
+    "orderStatus": "delivered",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.524Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe6"
+        }
+      },
+      {
+        "status": "confirmed",
+        "timestamp": {
+          "$date": "2026-06-07T11:52:18.524Z"
+        },
+        "note": "Order details and payment method verified",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe7"
+        }
+      },
+      {
+        "status": "processing",
+        "timestamp": {
+          "$date": "2026-06-07T12:52:18.524Z"
+        },
+        "note": "Packaging items and preparing documentation",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe8"
+        }
+      },
+      {
+        "status": "shipped",
+        "timestamp": {
+          "$date": "2026-06-07T13:52:18.524Z"
+        },
+        "note": "Shipped via leopards courier. Tracking: LEP-182736154",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fe9"
+        }
+      },
+      {
+        "status": "delivered",
+        "timestamp": {
+          "$date": "2026-06-07T14:52:18.524Z"
+        },
+        "note": "Package handed over and cash received",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fea"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 136,
+      "shipping": 0,
+      "tax": 1.36,
+      "discount": 10,
+      "couponCode": "BAZARIO10",
+      "total": 127.36
+    },
+    "notes": "",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-06T22:52:18.524Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.584Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a2585a2ec4eb562847a3feb"
+    },
+    "orderNumber": "BAZ-1780843848-5511",
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6816"
+        },
+        "name": "Water boiler black for kitchen 1200W",
+        "image": "https://via.placeholder.com/300/F5F5F5/1A1A1A?text=Boiler",
+        "price": 80.95,
+        "originalPrice": 120,
+        "quantity": 2,
+        "category": "Home",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fec"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Aisha Rehman",
+      "phone": "0345-5556666",
+      "addressLine1": "House 234, Lane 4, Peshawar Cantt",
+      "city": "Peshawar",
+      "state": "KPK",
+      "zipCode": "25000",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "card",
+    "paymentStatus": "paid",
+    "orderStatus": "cancelled",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "timestamp": {
+          "$date": "2026-06-07T10:52:18.524Z"
+        },
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fed"
+        }
+      },
+      {
+        "status": "cancelled",
+        "timestamp": {
+          "$date": "2026-06-07T14:52:18.524Z"
+        },
+        "note": "Cancelled by customer",
+        "_id": {
+          "$oid": "6a2585a2ec4eb562847a3fee"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 161.9,
+      "shipping": 0,
+      "tax": 1.62,
+      "discount": 10,
+      "couponCode": "BAZARIO10",
+      "total": 153.52
+    },
+    "notes": "Please deliver in the afternoon.",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-06T20:52:18.524Z"
+    },
+    "__v": 0,
+    "updatedAt": {
+      "$date": "2026-06-07T14:52:18.584Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a258637db1a8993a7dc6fd8"
+    },
+    "user": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "items": [
+      {
+        "product": {
+          "$oid": "6a255f28895b26cd172d6816"
+        },
+        "name": "Water boiler black for kitchen 1200W",
+        "image": "https://via.placeholder.com/300/F5F5F5/1A1A1A?text=Boiler",
+        "price": 80.95,
+        "originalPrice": 120,
+        "quantity": 1,
+        "category": "Home",
+        "_id": {
+          "$oid": "6a258637db1a8993a7dc6fd9"
+        }
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "john ",
+      "phone": "03323434341",
+      "addressLine1": "Block A",
+      "addressLine2": "",
+      "city": "Dera Ghazi khan",
+      "state": "Punjab",
+      "zipCode": "32200",
+      "country": "Pakistan"
+    },
+    "paymentMethod": "cod",
+    "paymentStatus": "pending",
+    "orderStatus": "pending",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "note": "Order placed successfully",
+        "_id": {
+          "$oid": "6a258637db1a8993a7dc6fda"
+        },
+        "timestamp": {
+          "$date": "2026-06-07T14:54:47.934Z"
+        }
+      }
+    ],
+    "pricing": {
+      "subtotal": 80.95,
+      "shipping": 0,
+      "tax": 0.8095,
+      "discount": 0,
+      "couponCode": "",
+      "total": 81.7595
+    },
+    "notes": "",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T14:54:47.940Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-07T14:54:47.940Z"
+    },
+    "orderNumber": "BAZ-1780844087-8635",
+    "__v": 0
+  }
+]

@@ -148,9 +148,15 @@ const AdminProducts = () => {
                     <td className="py-3.5 px-4 font-medium text-textSecondary">{idx + 1}</td>
                     <td className="py-3.5 px-4">
                       <img
-                        src={product.images && product.images[0] ? product.images[0] : 'https://via.placeholder.com/60?text=Product'}
+                        src={product.images && product.images[0] ? product.images[0] : 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80'}
                         alt={product.name}
-                        className="w-10 h-10 object-cover rounded border border-borderCustom bg-gray-50"
+                        loading="lazy"
+                        className="w-10 h-10 object-cover rounded-[4px] border border-borderCustom bg-gray-50 opacity-0 transition-opacity duration-300"
+                        onLoad={(e) => e.target.classList.remove('opacity-0')}
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+                        }}
                       />
                     </td>
                     <td className="py-3.5 px-4 font-semibold max-w-[240px] truncate" title={product.name}>

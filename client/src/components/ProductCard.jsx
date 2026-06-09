@@ -69,12 +69,17 @@ const ProductCard = ({ product }) => {
 
       <div>
         {/* Product Image Area */}
-        <div className="w-full h-[160px] bg-[#F7F7F7] rounded-md flex items-center justify-center p-3 relative overflow-hidden mb-3 select-none">
+        <div className="w-full h-[160px] bg-[#F7F7F7] rounded-md flex items-center justify-center relative overflow-hidden mb-3 select-none">
           <img
             src={image}
             alt={name}
             loading="lazy"
-            className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105 opacity-0"
+            onLoad={(e) => e.target.classList.remove('opacity-0')}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80';
+            }}
           />
         </div>
 

@@ -1,0 +1,36 @@
+[
+  {
+    "_id": {
+      "$oid": "6a2511e76b241de2dcc6db93"
+    },
+    "name": "Admin",
+    "email": "admin@bazario.com",
+    "password": "$2a$10$PRdn78wD9H0Z0QoREtQbgeA0X3o8QPqcW.niJ/1NbSBdIWfTODbXu",
+    "role": "admin",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T06:38:31.174Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-07T12:30:38.363Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a2564c2b7f36074dfeaaa37"
+    },
+    "name": "huraira",
+    "email": "ma2737603@gmail.com",
+    "password": "$2a$10$PB.H6VgU.aUmiGnPFTd9H.PwHotew.EwSX0ng0phMtggYh1ZmFFoC",
+    "role": "user",
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-07T12:32:02.084Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-07T12:32:02.084Z"
+    },
+    "__v": 0
+  }
+]

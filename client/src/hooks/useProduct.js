@@ -21,7 +21,7 @@ export const useProduct = (id) => {
           const mappedProduct = {
             ...data.product,
             id: data.product.id || data.product._id,
-            image: data.product.image || data.product.images?.[0] || 'https://via.placeholder.com/200',
+            image: data.product.image || data.product.images?.[0] || 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80',
           };
           setProduct(mappedProduct);
         } else {

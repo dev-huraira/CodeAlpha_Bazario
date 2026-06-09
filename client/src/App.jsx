@@ -20,6 +20,28 @@ import MyOrdersPage from './pages/MyOrdersPage';
 import OrderDetailPage from './pages/OrderDetailPage';
 import NotFoundPage from './pages/NotFoundPage';
 
+// New Navbar Pages
+import HotOffersPage from './pages/HotOffersPage';
+import GiftBoxesPage from './pages/GiftBoxesPage';
+import ProjectsPage from './pages/ProjectsPage';
+import ServicesPage from './pages/ServicesPage';
+import FaqPage from './pages/FaqPage';
+import ShippingPage from './pages/ShippingPage';
+import RefundsPage from './pages/RefundsPage';
+import ContactPage from './pages/ContactPage';
+import HelpCenterPage from './pages/HelpCenterPage';
+import MessagesPage from './pages/MessagesPage';
+
+// New Footer Pages
+import AboutPage from './pages/AboutPage';
+import FindStorePage from './pages/FindStorePage';
+import BlogsPage from './pages/BlogsPage';
+import PartnershipPage from './pages/PartnershipPage';
+import AffiliatePage from './pages/AffiliatePage';
+import SupplierPortalPage from './pages/SupplierPortalPage';
+import BrandRegistryPage from './pages/BrandRegistryPage';
+import SettingsPage from './pages/SettingsPage';
+
 // Admin Pages
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -108,6 +130,156 @@ function App() {
                       <OrderDetailPage />
                     </Layout>
                   </ProtectedRoute>
+                }
+              />
+
+              {/* New Navbar Pages */}
+              <Route
+                path="/hot-offers"
+                element={
+                  <Layout>
+                    <HotOffersPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/gift-boxes"
+                element={
+                  <Layout>
+                    <GiftBoxesPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/projects"
+                element={
+                  <Layout>
+                    <ProjectsPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/services"
+                element={
+                  <Layout>
+                    <ServicesPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/faq"
+                element={
+                  <Layout>
+                    <FaqPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/shipping"
+                element={
+                  <Layout>
+                    <ShippingPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/refunds"
+                element={
+                  <Layout>
+                    <RefundsPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/contact"
+                element={
+                  <Layout>
+                    <ContactPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/help-center"
+                element={
+                  <Layout>
+                    <HelpCenterPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/messages"
+                element={
+                  <ProtectedRoute>
+                    <Layout>
+                      <MessagesPage />
+                    </Layout>
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* New Footer Pages */}
+              <Route
+                path="/about"
+                element={
+                  <Layout>
+                    <AboutPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/find-store"
+                element={
+                  <Layout>
+                    <FindStorePage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/blogs"
+                element={
+                  <Layout>
+                    <BlogsPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/partnership"
+                element={
+                  <Layout>
+                    <PartnershipPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/affiliate"
+                element={
+                  <Layout>
+                    <AffiliatePage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/supplier-portal"
+                element={
+                  <Layout>
+                    <SupplierPortalPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/brand-registry"
+                element={
+                  <Layout>
+                    <BrandRegistryPage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/settings"
+                element={
+                  <Layout>
+                    <SettingsPage />
+                  </Layout>
                 }
               />
 

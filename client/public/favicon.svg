@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4b96ff" />
+      <stop offset="100%" stop-color="#1677FF" />
+    </linearGradient>
+  </defs>
+  <!-- Background Squircle -->
+  <rect width="460" height="460" x="26" y="26" rx="100" fill="url(#bg-grad)" />
+  <!-- Shopping Bag Icon (White, centered) -->
+  <g transform="translate(96, 96) scale(13.333)" fill="#FFFFFF">
+    <path fill-rule="evenodd" d="M7.5 6v.75H5.513c-.96 0-1.764.724-1.865 1.679l-1.263 12A1.875 1.875 0 004.25 22.5h15.5a1.875 1.875 0 001.865-2.071l-1.263-12a1.875 1.875 0 00-1.865-1.679H16.5V6a4.5 4.5 0 10-9 0zM12 3a3 3 0 00-3 3v.75h6V6a3 3 0 00-3-3zm-3 8.25a.75.75 0 100-1.5.75.75 0 000 1.5zm6 0a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd" />
+  </g>
+</svg>

@@ -25,7 +25,7 @@ export const useProducts = (params = {}) => {
       const mappedProducts = (data.products || []).map((product) => ({
         ...product,
         id: product.id || product._id,
-        image: product.image || product.images?.[0] || 'https://via.placeholder.com/200',
+        image: product.image || product.images?.[0] || 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&q=80',
       }));
 
       setProducts(mappedProducts);
