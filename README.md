@@ -2,7 +2,7 @@
 
 Bazario is a modern, high-performance, full-stack B2B and retail E-Commerce platform built using the MERN stack (MongoDB, Express, React, Node.js). It includes a fully-featured customer storefront, dynamic cart and wishlist management, order workflows, and a comprehensive administrative dashboard for product and sales management.
 
-**🔗 Live Demo Link:** (https://bazario-store.vercel.app/)
+**🔗 Live Demo Link:** [Bazario Store](https://bazario-brown.vercel.app/)
 
 ---
 

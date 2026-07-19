@@ -16,7 +16,7 @@ const DeveloperPage = () => {
       icon: "🛍️",
       title: "Bazario E-Commerce Platform",
       desc: "A fully-featured B2B and retail e-commerce platform with dynamic cart, wishlist, coupon system, Stripe payments, real-time order tracking, and custom admin dashboard.",
-      url: "https://bazario-store.vercel.app/",
+      url: "https://bazario-brown.vercel.app/",
       tags: ["React", "Node.js", "MongoDB", "Stripe"],
       status: "Live"
     },
